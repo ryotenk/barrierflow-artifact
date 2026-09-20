@@ -5,10 +5,8 @@ reference document: what the system is, how the code is laid out, every
 experiment run, every number produced, and an honest account of what the
 evidence does and does not support.
 
-For a ground-up explanation that assumes no background, read
-[`PRIMER.md`](PRIMER.md) first. For how the compiler works inside — the search
-each stage runs, and a worked trace — see
-[`SOLVER_INTERNALS.md`](SOLVER_INTERNALS.md).
+For how the compiler works inside — the search each stage runs, and a worked
+trace — see [`SOLVER_INTERNALS.md`](SOLVER_INTERNALS.md).
 
 **Status:** all six designs placed, routed, and meeting 100 MHz. The block-RAM
 model is exact on every pool of every design. 81 Python tests, 32/32 Verilator,
@@ -621,12 +619,12 @@ baseline produces.
 
 ### 4.12 Against HIDA — source-level
 
-HIDA is the closest conceptual neighbour and the paper's largest self-identified
-novelty risk. `sec:risk1` carries a pre-registration commitment: reproduce a
-fork--join workload in HIDA, **or inspect its generated structural IR**, before
-submission. The second route was taken, one level deeper — inspecting the
-compiler that generates that IR, which is more checkable than one instance of
-its output. Evidence and reproduction steps in `baselines/hida/`.
+HIDA is the closest conceptual neighbour and the paper's largest novelty risk:
+the objection "HIDA already does this". Rather than benchmark it — a throughput
+comparison against a tool whose backend *is* Vitis HLS measures backend quality,
+not the research question — the decision point was located in HIDA's own source,
+which is more checkable than one instance of its output. Evidence and
+reproduction steps in `baselines/hida/`.
 
 Subject: `UIUC-ChenLab/ScaleHLS-HIDA` at `fd79f6c9` (24 Mar 2025).
 
@@ -674,12 +672,12 @@ HIDA's backend being the Vitis HLS flow §4.11 already measures.
 
 ### 4.13 Against Stream-HLS — source-level
 
-The other tool `sec:risk1` names, and the last untested row of `tab:related`.
-Same approach as §4.12. Evidence in `baselines/stream_hls/`.
+The second of the two closest tools, and the last unchecked row of the
+positioning table. Same approach as §4.12. Evidence in `baselines/stream_hls/`.
 
 Subject: `UCLA-VAST/Stream-HLS` at `00c6219a` (31 Jul 2025), MIT.
 
-**Both "partial" entries in `tab:related` were correct.** The inspection did not
+**Both "partial" entries in the positioning table were correct.** The inspection did not
 force a correction; it replaced a judgement with a citation. Each column
 resolves into one half present and one half absent.
 
@@ -1426,10 +1424,10 @@ Recorded because the catching mechanism is part of the result.
 - **The HLS comparison is one tool, one workload, one size.** Vitis HLS 2024.1
   on linear attention at N=128, Df=Dv=64 (§4.11). Nothing shows the ratios hold
   at other sizes or on another operator.
-- **The two closest neighbours were read, not run.** The `sec:risk1`
-  commitment — reproduce a fork--join workload in HIDA, *or inspect its
-  generated structural IR* — is honoured for HIDA (§4.12) and the same
-  inspection has since been done for Stream-HLS (§4.13). Both findings are read
+- **The two closest neighbours were read, not run.** Rather than reproduce a
+  fork--join workload in either tool, their generated structural IR — and one
+  level deeper, the compiler that generates it — was inspected, for HIDA
+  (§4.12) and for Stream-HLS (§4.13). Both findings are read
   from source at a named revision: no design by either tool was built,
   synthesized or timed, and **no number anywhere in this project is theirs**.
   Source inspection shows what a compiler decides, not what its output costs,

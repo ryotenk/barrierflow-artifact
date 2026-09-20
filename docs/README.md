@@ -2,7 +2,6 @@
 
 | File | Read it for |
 |---|---|
-| [`PRIMER.md`](PRIMER.md) | the problem from the ground up, assuming no background |
 | [`EXPERIMENTS.md`](EXPERIMENTS.md) | the full experimental record, by research question — the authoritative source for every measured number |
 | [`SOLVER_INTERNALS.md`](SOLVER_INTERNALS.md) | how the alternating solver works, with a worked trace |
 | [`HLS_BASELINE.md`](HLS_BASELINE.md) | the HLS comparison's method, and what it cannot claim |

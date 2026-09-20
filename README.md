@@ -41,7 +41,6 @@ docs/
   EXPERIMENTS.md     full experimental record, organised by research question
   HLS_BASELINE.md    HLS methodology, and what the comparison does not claim
   SOLVER_INTERNALS.md  the alternating solver in detail, with a worked trace
-  PRIMER.md          background for readers new to the problem
 INSTALL.md           environment and tool versions
 LICENSE              Apache License 2.0
 THIRD_PARTY.md       licensing of the third-party source excerpts

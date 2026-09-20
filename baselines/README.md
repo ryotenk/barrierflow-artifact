@@ -15,7 +15,6 @@ This is the only baseline that was **run**. It produces Table V.
 - `check_dataflow.py` — models the `[HLS 200-779]` single-reader/single-writer
   rule; runs without any vendor tool
 - `*_results.json` / `*_results.md` — parsed results
-- `STAGE3_RUNBOOK.md` — the multi-query extension (not used in the paper)
 
 ## `hida/` and `stream_hls/` — the two closest compilers, read
 

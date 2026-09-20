@@ -74,9 +74,9 @@ nothing that banking plus a broadcast mirror has not already bought.
 
 HIDA takes unconditionally the option BarrierFlow evaluates and rejects.
 
-That is the concrete case `sec:risk1` asks for: *"a concrete case where
-HIDA/Stream-HLS permit or choose a graph schedule but do not optimize the exact
-physical port/replication/lifetime trade-off BarrierFlow targets."*
+That is a concrete case where HIDA permits or chooses a graph schedule but does
+not optimize the physical port/replication/lifetime trade-off BarrierFlow
+targets.
 
 ## Two supporting findings
 

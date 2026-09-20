@@ -207,8 +207,7 @@ halves: **joint schedule yes — emphatically — aliasing no.**
 
 ## What this establishes
 
-The concrete case `sec:risk1` asks for, now for the second of the two tools it
-names:
+The same concrete case, now for the second of the two closest tools:
 
 > *"a concrete case where HIDA/Stream-HLS permit or choose a graph schedule but
 > do not optimize the exact physical port/replication/lifetime trade-off
@@ -271,5 +270,5 @@ read directly. There is no BRAM or port constraint in it to find.
 
 ---
 
-*Companion to `baselines/hida/`. Together these discharge the `sec:risk1`
-commitment for both tools it names.*
+*Companion to `baselines/hida/`. Together these cover both of the closest
+tools.*

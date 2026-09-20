@@ -2,10 +2,13 @@
 // ---------------------------------------------------------------------------
 // Nexys A7-100T bring-up top for one BarrierFlow memory pool.
 //
-// Phase 3 of RTL_GUIDE.md.  Runs the same three checks the testbench does, in
+// Board bring-up harness.  Runs the same three checks the testbench does, in
 // hardware, and reports on the LEDs -- so a pool that simulates correctly can
-// be shown to also place, route, meet timing and function on the real XC7A100T
-// that every result in FINAL_RESULTS.md targets.
+// be shown to also place, route, meet timing and function on a real XC7A100T.
+//
+// NOT USED FOR ANY RESULT IN THE PAPER.  Every figure reported is
+// post-place-and-route, not measured on silicon; see the Limitations section.
+// This file is the unused bring-up path, kept for completeness.
 //
 //   LED0  self test running
 //   LED1  round-trip test passed

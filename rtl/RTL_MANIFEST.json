@@ -17,7 +17,7 @@
     "preflight": "Cross-checks generated synthesis inputs before a run. Has caught three classes of failure that appear only on the Vivado machine: a plan asking for more slots than its router has (twice, in different rounds), declare-before-use that Verilator accepts even under -Wall, and prose inside a braced Tcl list becoming configuration entries. Each guard verified by reintroducing its own bug.",
     "pipelined_pool": "PIPELINE_REQ registers the decoded request at the bank inputs for +1 read latency; return-path state is delayed to match. 26/26 C++ bench (4 pipelined configs) and 27/27 xsim bench (3)"
   },
-  "round_v2_result": "BRAM exact on all 13 pools; RUNS axis confirmed free (1.000/1.001/1.000); crossbar reproducibility 16-41% vs rotate 2-4%. See RTL_FINDINGS.md.",
+  "round_v2_result": "BRAM exact on all 13 pools; RUNS axis confirmed free (1.000/1.001/1.000); crossbar reproducibility 16-41% vs rotate 2-4%. See docs/EXPERIMENTS.md, sec. 6.",
   "round_v3_prediction": "a stride point must cost exactly what the rotate point at the same geometry costs, because a fixed permutation is wiring. 8 bf_cal_stride* points pair one-for-one with bf_cal_rotate* points.",
   "not_covered": [
     "compute engines",
@@ -36,7 +36,7 @@
   "static_dealing": "bf_pool DEAL_STATIC wires replica r to slots [r*2*BANKS, (r+1)*2*BANKS) at elaboration, so each replica sees whole lane vectors and routes by rotation, its memory is built 2*BANKS wide rather than NREQ wide, and no rank is computed. MEASURED in v10 on synth4br's input pool: 1,098 LUT at 130.6 MHz, against 4,736 at 86.9 for the same geometry as a crossbar in the v8 calibration sweep. Writes take the low block and broadcast; a cycle cannot mix writes with reads, reported through illegal_write. Costed as R x the r=1 model on structural grounds rather than fitted, which came in at +6.9%.",
   "round_v10_result": "synth4br 1,493 LUT / 10 BRAM / 130.6 MHz; dense 3,572 / 16 / 113.5; linear8 2,389 / 40 / 120.8; linear 3,677 / 33 / 114.1; multiquery 5,363 / 32 / 113.5; nystrom 5,260 / 32 / 113.9. Every BRAM prediction exact. xsim 33/33 including all six static-dealing configurations. Every design's critical path is BRAM -> return rotation -> the harness's rdata_xor tree, four or five logic levels: the router is not the critical path in any design.",
   "model_accuracy": "Interconnect LUT model against eleven measured design pools, none in any fit set: 2.9% median central error, worst -11.1% excluding a 1-bank pool whose 66-LUT absolute error reads as +161%. The per-router safety margins (1.28 rotate, 1.40 crossbar) make the prediction an upper bound on 11 of 11 pools, which is what the legality gate needs.",
-  "documentation": "Documentation lives in docs/: EXPERIMENTS.md is the complete experimental record (system, code layout, every measurement, and the limits of the evidence); PRIMER.md is the same material from the ground up with every term defined as it appears; SOLVER_INTERNALS.md is how the compiler works inside; HLS_BASELINE.md is the baseline method.",
+  "documentation": "Documentation lives in docs/: EXPERIMENTS.md is the complete experimental record (system, code layout, every measurement, and the limits of the evidence); SOLVER_INTERNALS.md is how the compiler works inside; HLS_BASELINE.md is the baseline method.",
   "files": [
     {
       "path": ".pytest_cache/.gitignore",

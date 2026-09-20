@@ -10,8 +10,8 @@
 // while this costs O(log N) -- for 16 banks, four stages of 2:1 muxes instead
 // of a 16:1 mux tree.
 //
-// Synthesis round v0 measured the crossbar at 21,552 LUTs for a 16-bank pool
-// serving 16 requests; see RTL_FINDINGS.md.
+// Calibration measured the crossbar at 21,552 LUTs for a 16-bank pool serving
+// 16 requests; see docs/EXPERIMENTS.md, sec. 6.
 // ---------------------------------------------------------------------------
 module bf_barrel_rotate #(
     parameter int N = 16,   // element count, power of two

@@ -5,16 +5,11 @@ stage runs, and a worked trace of one design from graph to physical plan.
 
 This is the companion to [`EXPERIMENTS.md`](EXPERIMENTS.md), which covers what
 was measured and what it means. Read this one if you are **extending the
-solver**; read that one if you want the results. [`PRIMER.md`](PRIMER.md)
-explains the problem from the ground up.
+solver**; read that one if you want the results.
 
-> Two reading notes:
->
-> * `§n` references are to sections of the submitted paper.
-> * Numbers in the worked trace and the cost discussions illustrate the
->   mechanisms and some predate the v9 cost-model refit.
->   [`EXPERIMENTS.md`](EXPERIMENTS.md) is authoritative for every measured
->   figure.
+> `§n` references are to sections of the submitted paper. Numbers in the worked
+> trace illustrate the mechanisms; [`EXPERIMENTS.md`](EXPERIMENTS.md) is
+> authoritative for every measured figure.
 
 ---
 

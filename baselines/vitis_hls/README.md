@@ -13,7 +13,7 @@ The evidence behind §V-H and Table V. Vitis HLS 2024.1,
 | `parse_linear.py`, `parse_probe.py` | the parsers that produced them |
 | `check_dataflow.py` | models `[HLS 200-779]`; needs no vendor tool |
 | `*_run*.log.gz` | raw `vitis_hls` transcripts |
-| `multiquery_attention.cpp` / `.h`, `parse_multiquery.py`, `mq_reference.py`, `STAGE3_RUNBOOK.md` | a multi-query extension, **not used in the paper** |
+| `multiquery_attention.cpp` / `.h` | the multi-head source `check_dataflow.py` analyses; see below |
 
 Method and rationale: [`../../docs/HLS_BASELINE.md`](../../docs/HLS_BASELINE.md).
 
@@ -22,6 +22,25 @@ Method and rationale: [`../../docs/HLS_BASELINE.md`](../../docs/HLS_BASELINE.md)
 BRAM and port legality are the comparable columns. **LUT is not** — BarrierFlow's
 compute datapaths are modelled rather than built, so its LUT figure is the
 memory system's and the HLS figure is a whole design.
+
+## The `DATAFLOW` refusal, checked without a vendor tool
+
+`multiquery_attention.cpp` is a multi-head variant written so that several
+consumers read one array under `#pragma HLS dataflow` — the case §V-H says
+Vitis HLS refuses outright with `[HLS 200-779]`. `check_dataflow.py` models
+that rule: it preprocesses the source with `g++`, recovers each helper's
+signature from const-ness, and counts readers and writers per array, so the
+refusal can be reproduced on any machine with a C++ compiler and no Xilinx
+installation.
+
+```bash
+python check_dataflow.py            # all variants, all head counts
+python check_dataflow.py --verbose  # per-array reader/writer counts
+```
+
+Variant 10 exists in order to *be* refused — `SV` and `sK` are deliberately
+shared across all heads — and the checker asserts that the refusal names
+exactly those two arrays and nothing else.
 
 ## Which variants count as "fitting", and why
 

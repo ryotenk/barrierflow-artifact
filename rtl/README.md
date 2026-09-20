@@ -29,6 +29,14 @@ is not scored by the analysis that produced the schedule.
 `../compiler/scripts/generate_rtl.py`. Run `syn/preflight.py` before any Vivado
 batch.
 
+`syn/predictions_*.json` are byte-identical to `../results/designs/predictions_*.json`,
+which is the point: the archived round and what the shipped compiler emits today
+agree. Re-run `generate_rtl.py` and diff the two to confirm.
+
+`syn/bf_nexys_a7_top.sv` and `syn/nexys_a7_100t.xdc` are a board bring-up path
+that produced **no result in the paper** — every reported figure is
+post-place-and-route, not measured on silicon. They are kept for completeness.
+
 ## Simulation
 
 ```bash

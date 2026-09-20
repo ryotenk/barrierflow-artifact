@@ -62,8 +62,8 @@ module bf_pool
     input  logic             clk,
     input  logic             rst_n,
 
-    // Pre-kernel fill.  FINAL_RESULTS.md states the modelling assumption that
-    // a read-only mirror "is assumed populated before timed kernel execution";
+    // Pre-kernel fill.  The modelling assumption is that a read-only mirror is
+    // populated before timed kernel execution (docs/EXPERIMENTS.md, sec. 3);
     // this is that path.  While high, writes are accepted and broadcast to
     // every replica regardless of POLICY, so a DMA can load all mirrors.  It
     // must be low for the whole of the timed region.

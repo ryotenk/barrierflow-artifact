@@ -43,7 +43,7 @@
       "lifetime aliasing"
     ]
   },
-  "documentation": "Documentation lives in docs/: EXPERIMENTS.md is the complete experimental record (system, code layout, every measurement, and the limits of the evidence); PRIMER.md is the same material from the ground up with every term defined as it appears; SOLVER_INTERNALS.md is how the compiler works inside; HLS_BASELINE.md is the baseline method.",
+  "documentation": "Documentation lives in docs/: EXPERIMENTS.md is the complete experimental record (system, code layout, every measurement, and the limits of the evidence); SOLVER_INTERNALS.md is how the compiler works inside; HLS_BASELINE.md is the baseline method.",
   "files": [
     {
       "path": "barrierflow/__init__.py",
