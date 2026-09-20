@@ -1,0 +1,98 @@
+
+namespace {
+  struct SingleStoreMultipleLoads : public OpRewritePattern<memref::AllocOp> {
+    using OpRewritePattern<memref::AllocOp>::OpRewritePattern;
+    LogicalResult matchAndRewrite(
+      memref::AllocOp allocOp,
+      PatternRewriter &rewriter
+    ) const override {
+      auto memRef = allocOp.getResult();
+      SmallVector<AffineLoadOp, 4> loadOps;
+      SmallVector<AffineStoreOp, 4> storeOps;
+      for(auto user : memRef.getUsers()){
+        if(auto loadOp = dyn_cast<AffineLoadOp>(user)){
+          loadOps.push_back(loadOp);
+          // loadOp.dump();
+        }
+        if(auto storeOp = dyn_cast<AffineStoreOp>(user)){
+          storeOps.push_back(storeOp);
+          // storeOp.dump();
+        }
+      }
+      LLVM_DEBUG(
+        // allocOp.dump();
+        llvm::dbgs() << "SingleStoreMultipleLoads: " << storeOps.size() << " " << loadOps.size() << "\n";
+        // llvm::dbgs() << "loadOps.size(): " << loadOps.size() << "\n";
+      );
+      if(storeOps.size() == 1 && loadOps.size() > storeOps.size()){
+        // LLVM_DEBUG(
+        //   llvm::dbgs() << "storeOps.size() == 1 && loadOps.size() > storeOps.size()\n"
+        // );
+        auto storeOp = storeOps[0];
+        auto srcOp = storeOp.getOperand(0).getDefiningOp();
+        auto forOp = storeOp->getParentOfType<AffineForOp>();
+        AffineLoopBand band;
+        auto outerForOp = getLoopBandFromInnermost(forOp, band);
+        SmallVector<int64_t, 4> lbs;
+        SmallVector<int64_t, 4> ubs;
+        SmallVector<int64_t, 4> steps;
+        for(auto loop : band){
+          lbs.push_back(loop.getConstantLowerBound());
+          ubs.push_back(loop.getConstantUpperBound());
+          steps.push_back(loop.getStep().getRawData()[0]);
+        }
+        // storeOp.getOperand(0).dump();
+        auto loc = rewriter.getUnknownLoc();
+        for(auto loadOp : loadOps){
+          rewriter.setInsertionPoint(allocOp);
+          auto newAllocOp = rewriter.create<memref::AllocOp>(
+            loc, allocOp.getType().cast<MemRefType>(), allocOp.getAlignmentAttr()
+          );
+          if(auto constOp = dyn_cast<arith::ConstantOp>(srcOp)){
+            rewriter.setInsertionPoint(outerForOp);
+            affine::buildAffineLoopNest(rewriter, loc, lbs, ubs, steps,
+              [&](OpBuilder &b, Location loc, ValueRange ivs) {
+                rewriter.create<AffineStoreOp>(
+                  loc,
+                  constOp.getResult(),
+                  newAllocOp.getMemref(),
+                  ivs
+                );
+              });
+            rewriter.setInsertionPoint(loadOp);
+            auto newLoadOp = rewriter.create<AffineLoadOp>(
+              loc, 
+              newAllocOp.getMemref(), 
+              loadOp.getAffineMap(), 
+              loadOp.getMapOperands()
+            );
+            rewriter.replaceOp(loadOp, newLoadOp.getResult());
+          } else {
+            rewriter.setInsertionPoint(storeOp);
+            rewriter.create<AffineStoreOp>(
+              loc,
+              storeOp.getOperand(0), 
+              newAllocOp.getMemref(), 
+              storeOp.getAffineMap(), 
+              storeOp.getMapOperands()
+            );
+            rewriter.setInsertionPoint(loadOp);
+            auto newLoadOp = rewriter.create<AffineLoadOp>(
+              loc, 
+              newAllocOp.getMemref(), 
+              loadOp.getAffineMap(), 
+              loadOp.getMapOperands()
+            );
+            rewriter.replaceOp(loadOp, newLoadOp.getResult());
+          }
+        }
+        rewriter.eraseOp(storeOp);
+        rewriter.eraseOp(allocOp);
+        return success();
+        // for(auto loadOp : loadOps){
+        //   rewriter.eraseOp(loadOp);
+        // }
+      }else{
+        return failure();
+      }
+    }

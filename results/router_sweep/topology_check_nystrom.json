@@ -1,0 +1,64 @@
+{
+  "design": "nystrom",
+  "target": "xc7a100t",
+  "pools": [
+    {
+      "pool_id": "pool_0",
+      "inferred_bram36": 16.0,
+      "ramb36": 16.0,
+      "ramb18": 0.0,
+      "lut": 3508,
+      "ff": 309,
+      "lutram": 0,
+      "banks": 16,
+      "replicas": 1,
+      "nreq": 32,
+      "routing": "rotate",
+      "runs": 2,
+      "strides": [
+        1,
+        1
+      ],
+      "wns_ns": 1.224,
+      "fmax_mhz": 113.9,
+      "timing_stage": "routed",
+      "wns_synth_ns": 3.488,
+      "word_width": 32,
+      "physical_depth": 7712,
+      "bank_function": "cyclic_mod",
+      "replication_policy": null,
+      "predicted_bram36": 16.0,
+      "delta": 0.0
+    },
+    {
+      "pool_id": "pool_1",
+      "inferred_bram36": 8.0,
+      "ramb36": 8.0,
+      "ramb18": 0.0,
+      "lut": 4736,
+      "ff": 257,
+      "lutram": 0,
+      "banks": 4,
+      "replicas": 2,
+      "nreq": 16,
+      "routing": "crossbar",
+      "runs": 1,
+      "strides": [
+        1,
+        1
+      ],
+      "wns_ns": -1.673,
+      "fmax_mhz": 85.7,
+      "timing_stage": "routed",
+      "wns_synth_ns": -1.505,
+      "word_width": 32,
+      "physical_depth": 2112,
+      "bank_function": "cyclic_mod",
+      "replication_policy": "read_only",
+      "predicted_bram36": 8.0,
+      "delta": 0.0
+    }
+  ],
+  "total_predicted": 24.0,
+  "total_inferred": 24.0
+}

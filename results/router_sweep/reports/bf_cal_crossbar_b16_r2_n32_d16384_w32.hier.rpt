@@ -1,0 +1,67 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2024.1 (win64) Build 5076996 Wed May 22 18:37:14 MDT 2024
+| Date         : Thu Sep  3 21:22:50 2026
+| Host         : anonymized running 64-bit major release  (build 9200)
+| Command      : report_utilization -hierarchical -file C:/BF_RTL_v8/barrierflow_rtl/syn/reports/bf_cal_crossbar_b16_r2_n32_d16384_w32.hier.rpt
+| Design       : bf_cal_crossbar_b16_r2_n32_d16384_w32
+| Device       : xc7a100tcsg324-1
+| Speed File   : -1
+| Design State : Synthesized
+------------------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++-------------------------------------------+------------------+------------+------------+---------+------+-----+--------+--------+------------+
+|                  Instance                 |      Module      | Total LUTs | Logic LUTs | LUTRAMs | SRLs | FFs | RAMB36 | RAMB18 | DSP Blocks |
++-------------------------------------------+------------------+------------+------------+---------+------+-----+--------+--------+------------+
+| bf_cal_crossbar_b16_r2_n32_d16384_w32     |            (top) |      73219 |      73219 |       0 |    0 | 690 |     32 |      0 |          0 |
+|   (bf_cal_crossbar_b16_r2_n32_d16384_w32) |            (top) |        576 |        576 |       0 |    0 | 285 |      0 |      0 |          0 |
+|   u_pool                                  |          bf_pool |      72643 |      72643 |       0 |    0 | 405 |     32 |      0 |          0 |
+|     (u_pool)                              |          bf_pool |       6829 |       6829 |       0 |    0 |  59 |      0 |      0 |          0 |
+|     g_replica[0].u_mem                    | bf_banked_mem__1 |      28741 |      28741 |       0 |    0 | 175 |     16 |      0 |          0 |
+|       (g_replica[0].u_mem)                | bf_banked_mem__1 |      28741 |      28741 |       0 |    0 | 175 |      0 |      0 |          0 |
+|       g_bank[0].u_bank                    |  bf_tdp_bram__14 |          0 |          0 |       0 |    0 |   0 |      1 |      0 |          0 |
+|       g_bank[10].u_bank                   |   bf_tdp_bram__6 |          0 |          0 |       0 |    0 |   0 |      1 |      0 |          0 |
+|       g_bank[11].u_bank                   |   bf_tdp_bram__5 |          0 |          0 |       0 |    0 |   0 |      1 |      0 |          0 |
+|       g_bank[12].u_bank                   |   bf_tdp_bram__4 |          0 |          0 |       0 |    0 |   0 |      1 |      0 |          0 |
+|       g_bank[13].u_bank                   |      bf_tdp_bram |          0 |          0 |       0 |    0 |   0 |      1 |      0 |          0 |
+|       g_bank[14].u_bank                   |   bf_tdp_bram__3 |          0 |          0 |       0 |    0 |   0 |      1 |      0 |          0 |
+|       g_bank[15].u_bank                   |   bf_tdp_bram__2 |          0 |          0 |       0 |    0 |   0 |      1 |      0 |          0 |
+|       g_bank[1].u_bank                    |  bf_tdp_bram__15 |          0 |          0 |       0 |    0 |   0 |      1 |      0 |          0 |
+|       g_bank[2].u_bank                    |  bf_tdp_bram__13 |          0 |          0 |       0 |    0 |   0 |      1 |      0 |          0 |
+|       g_bank[3].u_bank                    |  bf_tdp_bram__12 |          0 |          0 |       0 |    0 |   0 |      1 |      0 |          0 |
+|       g_bank[4].u_bank                    |  bf_tdp_bram__11 |          0 |          0 |       0 |    0 |   0 |      1 |      0 |          0 |
+|       g_bank[5].u_bank                    |  bf_tdp_bram__10 |          0 |          0 |       0 |    0 |   0 |      1 |      0 |          0 |
+|       g_bank[6].u_bank                    |   bf_tdp_bram__9 |          0 |          0 |       0 |    0 |   0 |      1 |      0 |          0 |
+|       g_bank[7].u_bank                    |   bf_tdp_bram__1 |          0 |          0 |       0 |    0 |   0 |      1 |      0 |          0 |
+|       g_bank[8].u_bank                    |   bf_tdp_bram__8 |          0 |          0 |       0 |    0 |   0 |      1 |      0 |          0 |
+|       g_bank[9].u_bank                    |   bf_tdp_bram__7 |          0 |          0 |       0 |    0 |   0 |      1 |      0 |          0 |
+|     g_replica[1].u_mem                    |    bf_banked_mem |      37073 |      37073 |       0 |    0 | 171 |     16 |      0 |          0 |
+|       (g_replica[1].u_mem)                |    bf_banked_mem |      37073 |      37073 |       0 |    0 | 171 |      0 |      0 |          0 |
+|       g_bank[0].u_bank                    |  bf_tdp_bram__34 |          0 |          0 |       0 |    0 |   0 |      1 |      0 |          0 |
+|       g_bank[10].u_bank                   |  bf_tdp_bram__23 |          0 |          0 |       0 |    0 |   0 |      1 |      0 |          0 |
+|       g_bank[11].u_bank                   |  bf_tdp_bram__24 |          0 |          0 |       0 |    0 |   0 |      1 |      0 |          0 |
+|       g_bank[12].u_bank                   |  bf_tdp_bram__25 |          0 |          0 |       0 |    0 |   0 |      1 |      0 |          0 |
+|       g_bank[13].u_bank                   |  bf_tdp_bram__32 |          0 |          0 |       0 |    0 |   0 |      1 |      0 |          0 |
+|       g_bank[14].u_bank                   |  bf_tdp_bram__26 |          0 |          0 |       0 |    0 |   0 |      1 |      0 |          0 |
+|       g_bank[15].u_bank                   |  bf_tdp_bram__27 |          0 |          0 |       0 |    0 |   0 |      1 |      0 |          0 |
+|       g_bank[1].u_bank                    |  bf_tdp_bram__33 |          0 |          0 |       0 |    0 |   0 |      1 |      0 |          0 |
+|       g_bank[2].u_bank                    |  bf_tdp_bram__16 |          0 |          0 |       0 |    0 |   0 |      1 |      0 |          0 |
+|       g_bank[3].u_bank                    |  bf_tdp_bram__17 |          0 |          0 |       0 |    0 |   0 |      1 |      0 |          0 |
+|       g_bank[4].u_bank                    |  bf_tdp_bram__18 |          0 |          0 |       0 |    0 |   0 |      1 |      0 |          0 |
+|       g_bank[5].u_bank                    |  bf_tdp_bram__19 |          0 |          0 |       0 |    0 |   0 |      1 |      0 |          0 |
+|       g_bank[6].u_bank                    |  bf_tdp_bram__20 |          0 |          0 |       0 |    0 |   0 |      1 |      0 |          0 |
+|       g_bank[7].u_bank                    |  bf_tdp_bram__28 |          0 |          0 |       0 |    0 |   0 |      1 |      0 |          0 |
+|       g_bank[8].u_bank                    |  bf_tdp_bram__21 |          0 |          0 |       0 |    0 |   0 |      1 |      0 |          0 |
+|       g_bank[9].u_bank                    |  bf_tdp_bram__22 |          0 |          0 |       0 |    0 |   0 |      1 |      0 |          0 |
++-------------------------------------------+------------------+------------+------------+---------+------+-----+--------+--------+------------+
+
+

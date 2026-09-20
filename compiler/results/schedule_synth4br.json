@@ -1,0 +1,321 @@
+{
+  "target": "xc7a100t",
+  "clock_ns": 10.0,
+  "memories": [
+    {
+      "pool_id": "pool_0",
+      "memory_class": "bram_tdp",
+      "peak_read": 16,
+      "peak_write": 0,
+      "peak_requests": 16,
+      "word_width": 32,
+      "physical_depth": 512,
+      "banks": 4,
+      "replicas": 2,
+      "replication_policy": "read_only",
+      "bank_function": "cyclic_mod",
+      "routing": "rotate",
+      "runs": 2,
+      "deal_static": true,
+      "strides": [
+        1,
+        1
+      ],
+      "local_address_function": "physical_addr // banks",
+      "bram_tiles": 8,
+      "lut_overhead": 1502,
+      "tensors": [
+        {
+          "name": "input",
+          "shape": [
+            512
+          ],
+          "word_width": 32,
+          "size_words": 512,
+          "base_address": 0
+        }
+      ]
+    },
+    {
+      "pool_id": "pool_1",
+      "memory_class": "bram_tdp",
+      "peak_read": 0,
+      "peak_write": 4,
+      "peak_requests": 4,
+      "word_width": 32,
+      "physical_depth": 512,
+      "banks": 2,
+      "replicas": 1,
+      "replication_policy": null,
+      "bank_function": "cyclic_mod",
+      "routing": "crossbar",
+      "runs": 1,
+      "deal_static": false,
+      "strides": [
+        1,
+        1
+      ],
+      "local_address_function": "physical_addr // banks",
+      "bram_tiles": 2,
+      "lut_overhead": 569,
+      "tensors": [
+        {
+          "name": "out",
+          "shape": [
+            512
+          ],
+          "word_width": 32,
+          "size_words": 512,
+          "base_address": 0
+        }
+      ]
+    }
+  ],
+  "ops": [
+    {
+      "name": "br0",
+      "kind": "ewise",
+      "config_index": 0,
+      "lanes": 4,
+      "start_cycle": 0,
+      "finish_cycle": 133,
+      "latency": 133,
+      "engine": null,
+      "resources": {
+        "dsp": 0,
+        "lut": 128,
+        "ff": 128,
+        "local_bram": 0,
+        "local_lutram_luts": 0
+      },
+      "metadata": {
+        "subtype": "add"
+      }
+    },
+    {
+      "name": "br1",
+      "kind": "ewise",
+      "config_index": 0,
+      "lanes": 4,
+      "start_cycle": 0,
+      "finish_cycle": 133,
+      "latency": 133,
+      "engine": null,
+      "resources": {
+        "dsp": 0,
+        "lut": 128,
+        "ff": 128,
+        "local_bram": 0,
+        "local_lutram_luts": 0
+      },
+      "metadata": {
+        "subtype": "add"
+      }
+    },
+    {
+      "name": "br2",
+      "kind": "ewise",
+      "config_index": 0,
+      "lanes": 4,
+      "start_cycle": 0,
+      "finish_cycle": 133,
+      "latency": 133,
+      "engine": null,
+      "resources": {
+        "dsp": 0,
+        "lut": 128,
+        "ff": 128,
+        "local_bram": 0,
+        "local_lutram_luts": 0
+      },
+      "metadata": {
+        "subtype": "add"
+      }
+    },
+    {
+      "name": "br3",
+      "kind": "ewise",
+      "config_index": 0,
+      "lanes": 4,
+      "start_cycle": 0,
+      "finish_cycle": 133,
+      "latency": 133,
+      "engine": null,
+      "resources": {
+        "dsp": 0,
+        "lut": 128,
+        "ff": 128,
+        "local_bram": 0,
+        "local_lutram_luts": 0
+      },
+      "metadata": {
+        "subtype": "add"
+      }
+    },
+    {
+      "name": "join_1",
+      "kind": "ewise",
+      "config_index": 0,
+      "lanes": 4,
+      "start_cycle": 5,
+      "finish_cycle": 138,
+      "latency": 133,
+      "engine": null,
+      "resources": {
+        "dsp": 0,
+        "lut": 128,
+        "ff": 128,
+        "local_bram": 0,
+        "local_lutram_luts": 0
+      },
+      "metadata": {
+        "subtype": "add"
+      }
+    },
+    {
+      "name": "join_2",
+      "kind": "ewise",
+      "config_index": 0,
+      "lanes": 4,
+      "start_cycle": 10,
+      "finish_cycle": 143,
+      "latency": 133,
+      "engine": null,
+      "resources": {
+        "dsp": 0,
+        "lut": 128,
+        "ff": 128,
+        "local_bram": 0,
+        "local_lutram_luts": 0
+      },
+      "metadata": {
+        "subtype": "add"
+      }
+    },
+    {
+      "name": "join_3",
+      "kind": "ewise",
+      "config_index": 0,
+      "lanes": 4,
+      "start_cycle": 15,
+      "finish_cycle": 148,
+      "latency": 133,
+      "engine": null,
+      "resources": {
+        "dsp": 0,
+        "lut": 128,
+        "ff": 128,
+        "local_bram": 0,
+        "local_lutram_luts": 0
+      },
+      "metadata": {
+        "subtype": "add"
+      }
+    }
+  ],
+  "dependencies": [
+    {
+      "producer": "br0",
+      "consumer": "join_1",
+      "delay": 0,
+      "streamed": true,
+      "stream_offset": 5
+    },
+    {
+      "producer": "br1",
+      "consumer": "join_1",
+      "delay": 0,
+      "streamed": true,
+      "stream_offset": 5
+    },
+    {
+      "producer": "br2",
+      "consumer": "join_2",
+      "delay": 0,
+      "streamed": true,
+      "stream_offset": 5
+    },
+    {
+      "producer": "br3",
+      "consumer": "join_3",
+      "delay": 0,
+      "streamed": true,
+      "stream_offset": 5
+    },
+    {
+      "producer": "join_1",
+      "consumer": "join_2",
+      "delay": 0,
+      "streamed": true,
+      "stream_offset": 5
+    },
+    {
+      "producer": "join_2",
+      "consumer": "join_3",
+      "delay": 0,
+      "streamed": true,
+      "stream_offset": 5
+    }
+  ],
+  "fifos": [
+    {
+      "tensor": "br0_out",
+      "producer": "br0",
+      "consumer": "join_1",
+      "depth_words": 4,
+      "word_width": 32,
+      "start_offset": 5
+    },
+    {
+      "tensor": "br1_out",
+      "producer": "br1",
+      "consumer": "join_1",
+      "depth_words": 4,
+      "word_width": 32,
+      "start_offset": 5
+    },
+    {
+      "tensor": "br2_out",
+      "producer": "br2",
+      "consumer": "join_2",
+      "depth_words": 24,
+      "word_width": 32,
+      "start_offset": 5
+    },
+    {
+      "tensor": "br3_out",
+      "producer": "br3",
+      "consumer": "join_3",
+      "depth_words": 44,
+      "word_width": 32,
+      "start_offset": 5
+    },
+    {
+      "tensor": "join_add_1",
+      "producer": "join_1",
+      "consumer": "join_2",
+      "depth_words": 4,
+      "word_width": 32,
+      "start_offset": 5
+    },
+    {
+      "tensor": "join_add_2",
+      "producer": "join_2",
+      "consumer": "join_3",
+      "depth_words": 4,
+      "word_width": 32,
+      "start_offset": 5
+    }
+  ],
+  "schedule_metadata": {
+    "makespan": 148,
+    "solver_status": "OPTIMAL",
+    "external_bram": 10,
+    "total_bram": 10,
+    "total_dsp": 0,
+    "total_lut": 3009,
+    "total_ff": 896,
+    "total_lutram_luts": 42
+  },
+  "design": "synth4br"
+}

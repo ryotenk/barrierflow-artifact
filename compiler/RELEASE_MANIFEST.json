@@ -1,0 +1,354 @@
+{
+  "release": "BarrierFlow Python Core \u2014 post-review correctness and coverage pass",
+  "validation": {
+    "tests_passed": 60,
+    "rtl_pool_topologies_simulated": "11/11 PASS (Verilator)",
+    "rtl_bank_mapping_equivalence": "SystemVerilog == Python over 4096 addresses, all 10 (banks, function) combinations",
+    "tests_skipped": 0,
+    "tests_failed": 0,
+    "solver_backend": "ortools",
+    "solver_status_all_workloads": "OPTIMAL",
+    "target": "xc7a100t",
+    "workloads_verified": [
+      "linear_attention_128_64_64",
+      "dense_attention_64_32",
+      "nystrom_attention_64_32_16",
+      "multiquery_attention_h2",
+      "multiquery_attention_h3",
+      "synthetic_fork_join_2br",
+      "synthetic_fork_join_3br",
+      "synthetic_fork_join_4br"
+    ],
+    "physical_memory_verification": "PASS (8/8)",
+    "schedule_json_validation": "PASS (8/8)",
+    "alias_hazard_replay": "PASS (8/8)",
+    "optimality_gap_vs_exhaustive": "1.0000 on 6/6 instances, space exhausted",
+    "not_covered": [
+      "RTL emission",
+      "cycle-accurate simulation",
+      "synthesis / place-and-route",
+      "F_max or timing claims",
+      "partial mirroring (\u00a713.1)",
+      "comparison against a modern HLS compiler"
+    ],
+    "fifo_occupancy_check": "PASS on every streamed edge",
+    "heuristic_baselines": "Heuristic-Bank and Heuristic-Mirror: strictly dominated on all 4 attention workloads",
+    "transformations_implemented": [
+      "split",
+      "bank (cyclic, xor-fold)",
+      "replicate (READ_ONLY, BROADCAST_ON_WRITE)",
+      "copy-after-produce (DAG rewrite)",
+      "streaming / FIFO conversion",
+      "selective serialization",
+      "lifetime aliasing"
+    ]
+  },
+  "documentation": "Documentation lives in docs/: EXPERIMENTS.md is the complete experimental record (system, code layout, every measurement, and the limits of the evidence); PRIMER.md is the same material from the ground up with every term defined as it appears; SOLVER_INTERNALS.md is how the compiler works inside; HLS_BASELINE.md is the baseline method.",
+  "files": [
+    {
+      "path": "barrierflow/__init__.py",
+      "sha256": "c8e8874697c0181db25fc588b66f6bc8abc4004d269f5f84dee088f7e4879945",
+      "bytes": 307
+    },
+    {
+      "path": "barrierflow/analysis/__init__.py",
+      "sha256": "bd211db32fe92c89fcdf9628a55fd06bd4830406634a48a0405922959df8894d",
+      "bytes": 42
+    },
+    {
+      "path": "barrierflow/analysis/bank_conflicts.py",
+      "sha256": "e772453f398d17d67fb210dee4de6ae9e4534f7e9604fb63a67e6debd2d00372",
+      "bytes": 1800
+    },
+    {
+      "path": "barrierflow/analysis/critical_path.py",
+      "sha256": "1babcd6c2a98663e797945fdab7879ba5ed373dbba4bf095c21a44ab8a36b180",
+      "bytes": 2686
+    },
+    {
+      "path": "barrierflow/analysis/dependence.py",
+      "sha256": "f61d25db7a9b02ca7bd8a3ce99f4bc08649c835cfef47d9e3d2b16d2e9a568dd",
+      "bytes": 1347
+    },
+    {
+      "path": "barrierflow/analysis/liveness.py",
+      "sha256": "54d284ce3da86f3a86612a59a99f748bb5b78fdfba54fe4a2f7b21e6df00ca30",
+      "bytes": 3825
+    },
+    {
+      "path": "barrierflow/analysis/port_pressure.py",
+      "sha256": "ef467b6e25dc53630b9840b51f476dd38feea6bf7b5224c5083ed6b6af7bb189",
+      "bytes": 17854
+    },
+    {
+      "path": "barrierflow/analysis/streaming.py",
+      "sha256": "93eb86002d8080ef29fbd7be4caedf116ab5ac180c06fa4335a28ae8b01f9932",
+      "bytes": 10714
+    },
+    {
+      "path": "barrierflow/backend/__init__.py",
+      "sha256": "6af3b86ec337aea7572c81bf89b92a72c3a3d3acdddae1f3c6dcaeffd80724b1",
+      "bytes": 65
+    },
+    {
+      "path": "barrierflow/backend/rtl_emit.py",
+      "sha256": "70dd4d936b3e55c69f55ea26808062500bf7cb661e586a50863cbcdc0f7d9b25",
+      "bytes": 26008
+    },
+    {
+      "path": "barrierflow/backend/schedule_json.py",
+      "sha256": "46efb8453174df45077dccb0796a268aa6cc2972866acd49e68d56b3b2b319f7",
+      "bytes": 7703
+    },
+    {
+      "path": "barrierflow/experiments/__init__.py",
+      "sha256": "f59f8d2b63eed8e8c2f865aadeaa66e0cd44e1b1b85936662f4e0bd197ad6563",
+      "bytes": 65
+    },
+    {
+      "path": "barrierflow/experiments/ablations.py",
+      "sha256": "5f5087425c3c5724ff7239bedcc5c8b94e6f75a8f557ca2d4b939d11f7484a5c",
+      "bytes": 8061
+    },
+    {
+      "path": "barrierflow/experiments/dense_attention.py",
+      "sha256": "95e4d2af3386d66b7ded2aac332d77aa78e9b9349b604579abe3722a447fb3ff",
+      "bytes": 3548
+    },
+    {
+      "path": "barrierflow/experiments/linear_attention.py",
+      "sha256": "a3ec22fe010382aa6daca17db5f9b7067a4c027c014dbd6207dc444b4652ef9a",
+      "bytes": 7810
+    },
+    {
+      "path": "barrierflow/experiments/multibranch_synthetic.py",
+      "sha256": "8d9cb45d9279cbffcaad9d657520f75191752d2fb24fcd1e047a6c8ee79fa7eb",
+      "bytes": 6708
+    },
+    {
+      "path": "barrierflow/experiments/multiquery_attention.py",
+      "sha256": "523ad3770053202baf50e37ac5a55355943108770a370f2e4c978fb8d0cc16a3",
+      "bytes": 5317
+    },
+    {
+      "path": "barrierflow/experiments/nystrom_attention.py",
+      "sha256": "1bbc3c1f6c75b6e1190e9bfcb93027820deee1d9a513d72d97348f9712d71404",
+      "bytes": 3768
+    },
+    {
+      "path": "barrierflow/experiments/run_baselines.py",
+      "sha256": "7c286f90b48c7e53d64a93bfae7a2ff69ae1f6b5eaa18a62d61fe0535cceded1",
+      "bytes": 17451
+    },
+    {
+      "path": "barrierflow/frontend/__init__.py",
+      "sha256": "b70746aa00b79ae83ae6d16528459136009a2b310c781d2309cea14a4edf4e3f",
+      "bytes": 65
+    },
+    {
+      "path": "barrierflow/frontend/json_frontend.py",
+      "sha256": "99630cb113a0f8c0ac2b038e115bd0217d4d230eecf89577be26fe77860df318",
+      "bytes": 5437
+    },
+    {
+      "path": "barrierflow/ir/__init__.py",
+      "sha256": "53971c5abc7ed95e1afeab8fdd354ea4ddcec0b82c79cffc7b902f9ce20349c3",
+      "bytes": 507
+    },
+    {
+      "path": "barrierflow/ir/access.py",
+      "sha256": "b9d88a011f7f27d63732923369f8ef9d0b019d1cc37a890b52c48c97ff614ec8",
+      "bytes": 11689
+    },
+    {
+      "path": "barrierflow/ir/graph.py",
+      "sha256": "729fe3fe615a35b5d925cb651a1c585df79cd58c8a19aae8d0b58b4d3ac00138",
+      "bytes": 16173
+    },
+    {
+      "path": "barrierflow/ir/operation.py",
+      "sha256": "9c8b87994a79aa9ca5e757d685566e2e8d3f54af96575ada5b9c6bbdccfadf8b",
+      "bytes": 10125
+    },
+    {
+      "path": "barrierflow/ir/tensor.py",
+      "sha256": "773887ed330d16ab63cfcb47978da3980bc6ac57543a6bc0005116d09c72188a",
+      "bytes": 4258
+    },
+    {
+      "path": "barrierflow/models/__init__.py",
+      "sha256": "83a5c9dca93ef278ce43ba2642bf9e314e359098f57b38ed0589ee916d7abf9d",
+      "bytes": 52
+    },
+    {
+      "path": "barrierflow/models/cycle_model.py",
+      "sha256": "1f3dcec343917311704f6263a3c89133567dbeefacdcdb57e09d8f96043b5a7a",
+      "bytes": 1327
+    },
+    {
+      "path": "barrierflow/models/memory_library.py",
+      "sha256": "1fc84130895779bc2a9763174fd16de299c750b5577a644c078860309127747c",
+      "bytes": 19569
+    },
+    {
+      "path": "barrierflow/models/op_templates.py",
+      "sha256": "8353fa0c69ae682cb76117193af27e13e1ccb44cb47ab0d1b17057efa0e8acd3",
+      "bytes": 18325
+    },
+    {
+      "path": "barrierflow/models/resource_model.py",
+      "sha256": "c7b0cb98faa7e759ec5d322729ce2054aedf25567323cfb4440f35ba8481b735",
+      "bytes": 4377
+    },
+    {
+      "path": "barrierflow/solver/__init__.py",
+      "sha256": "7edf4c1b808bc0a706fa1b0b6f64da483aae8e48f67b5bafeb16adf83148640f",
+      "bytes": 84
+    },
+    {
+      "path": "barrierflow/solver/alias_allocator.py",
+      "sha256": "c0d6946f65703946d2d5059ae000ae919a2edf0f318d3f8ef94dab2cccd0ac3a",
+      "bytes": 3964
+    },
+    {
+      "path": "barrierflow/solver/copy_replication.py",
+      "sha256": "71ac805b5a4e6ad5e93344ed024db13cabf44a50a2038c0c1542a29b16b1e237",
+      "bytes": 5522
+    },
+    {
+      "path": "barrierflow/solver/cpsat_oracle.py",
+      "sha256": "1595b4faf6b0f2268257fae7b633027c9af32d34c644f452ed4e9bb72d37c0e3",
+      "bytes": 18303
+    },
+    {
+      "path": "barrierflow/solver/exhaustive.py",
+      "sha256": "711c4c96645da4307b7ad03bb97726b747195a8c45441876ade7d9a6858023aa",
+      "bytes": 6970
+    },
+    {
+      "path": "barrierflow/solver/memory_planner.py",
+      "sha256": "3eae7a1e1e35d79e3b7e68e3b7b7127cf68662a2b3f4888d5ab884e57bde4f04",
+      "bytes": 29543
+    },
+    {
+      "path": "barrierflow/solver/optimize.py",
+      "sha256": "88da9ccf0b3c9f289dae07aec9844fcd2f54a805a7cef8f552a0b73337309380",
+      "bytes": 14021
+    },
+    {
+      "path": "barrierflow/solver/overlap_search.py",
+      "sha256": "5c849e65b101ed9daf27404df535d37a55773b6945a860782ac3144b2ffb5212",
+      "bytes": 3839
+    },
+    {
+      "path": "barrierflow/solver/stream_convert.py",
+      "sha256": "c1ae0ace1153b57bbea8a4bba1eeb68cf90a1d364d6401c140ab531a32c7667b",
+      "bytes": 6703
+    },
+    {
+      "path": "barrierflow/tests/test_p0_fixes.py",
+      "sha256": "a7bc558af8bca1be85b48e880a6725356f8152cccb1e4b546c8a8d05842b9643",
+      "bytes": 3272
+    },
+    {
+      "path": "barrierflow/tests/test_p1_fixes.py",
+      "sha256": "487a6ac98bfb9cfa73d8399536f066fdab51a26bc401eae8f54f97e9191ab62d",
+      "bytes": 4056
+    },
+    {
+      "path": "barrierflow/tests/test_p3_extra.py",
+      "sha256": "b860b78a5b018a5c200e707b5f271a56d2a84e6742dc0ef2c79645877d3ba243",
+      "bytes": 4192
+    },
+    {
+      "path": "barrierflow/tests/test_p3_verifications.py",
+      "sha256": "8007ee7dca6829ddd0e7669b541403efa8c01b0bc958b07005730854909e7c9e",
+      "bytes": 2704
+    },
+    {
+      "path": "barrierflow/tests/test_p4_integration.py",
+      "sha256": "b506f460fe4c42898db8c9d282f71646f6782cbd37edbe5c8aaa1e7a996aac21",
+      "bytes": 2993
+    },
+    {
+      "path": "barrierflow/tests/test_p5_final.py",
+      "sha256": "774c95864861b4f8b3482842295eacf8c297d7b2b45ba571a3c7f17d88ccbe91",
+      "bytes": 5638
+    },
+    {
+      "path": "barrierflow/tests/test_p6_release.py",
+      "sha256": "3da03ad1aad67ecec0c1509dd2f1a067d66052d8108b5e3900ec7aaca5de9e48",
+      "bytes": 6405
+    },
+    {
+      "path": "barrierflow/tests/test_p7_fixes.py",
+      "sha256": "d93fc0124efbde1a3835aeed4857598604ba9eee5dce5eade5f632cdb07f3805",
+      "bytes": 12194
+    },
+    {
+      "path": "barrierflow/tests/test_p8_transformations.py",
+      "sha256": "e7bc2a93c83aaa78be52c3958e4b54e7bb45cd73b5fc7036132e79259df59c7e",
+      "bytes": 36398
+    },
+    {
+      "path": "barrierflow/verify/__init__.py",
+      "sha256": "0441cb493fe7848f58e0b80f6cba6d174da6b0b397e9fbc7d85f6a8673237afa",
+      "bytes": 74
+    },
+    {
+      "path": "barrierflow/verify/fixedpoint.py",
+      "sha256": "0e6083c168380483c769f3ff3f8da69abbf4150a7583dc0117551831b8c5befd",
+      "bytes": 2628
+    },
+    {
+      "path": "barrierflow/verify/golden.py",
+      "sha256": "d6dbe029b7c70ac4c24ef8b55983318aa739f06bd5611a0da9123a4b73e41798",
+      "bytes": 17808
+    },
+    {
+      "path": "pyproject.toml",
+      "sha256": "fdd964b5731b9296e93802e9e69a314048c292d5e1e0b2a545cdf2fc81d2c46b",
+      "bytes": 470
+    },
+    {
+      "path": "requirements.txt",
+      "sha256": "5a7568da821513c76bb21d68d95f3dfdee3ae94256936647372adb86f2045d88",
+      "bytes": 50
+    },
+    {
+      "path": "results/generated_results.json",
+      "sha256": "0a59554b4af381bea8fff58575a2bbd17e7a439cfb33b02989ed554fedf45f21",
+      "bytes": 24147
+    },
+    {
+      "path": "results/generated_results.md",
+      "sha256": "cb48fe97968bb15cdf4af957dd119aae94bddf76654d0e75fc3c12df3b788fbc",
+      "bytes": 9351
+    },
+    {
+      "path": "results/schedule_linear.json",
+      "sha256": "fe50fb7cd0b07594630b571afb4f9a2329eb559e8ef1b9afd09c48f08a26cb5a",
+      "bytes": 7124
+    },
+    {
+      "path": "results/schedule_multiquery.json",
+      "sha256": "5b7730a538ac6b7515c78b3f3f041d551317ed297a8f9e5edf0225c89529e0de",
+      "bytes": 11708
+    },
+    {
+      "path": "results/schedule_synth4br.json",
+      "sha256": "f2046e9e58de9f475321749d8269c29a697e3ca7faa10464267ad9a543d7090d",
+      "bytes": 6425
+    },
+    {
+      "path": "scripts/generate_results.py",
+      "sha256": "69cd54e26b5bcf26ee0d08373238896d11016829cba9c4888e2ef2deeb597931",
+      "bytes": 15742
+    },
+    {
+      "path": "scripts/scaling_study.py",
+      "sha256": "8453c9d1020d15f5b223b40334dbf63ac829acc508ae74122c547acb4f05fadd",
+      "bytes": 3086
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "design": "linear8",
+  "target": "xc7a100t",
+  "pools": [
+    {
+      "module": "bf_h_linear8_pool_0",
+      "pool_id": "pool_0",
+      "word_width": 32,
+      "physical_depth": 29120,
+      "banks": 8,
+      "replicas": 1,
+      "bank_function": "cyclic_mod",
+      "replication_policy": null,
+      "routing": "rotate",
+      "runs": 2,
+      "strides": [
+        1,
+        1
+      ],
+      "predicted_bram36": 32,
+      "nreq": 16,
+      "tensors": [
+        "Kp",
+        "V",
+        "Qp",
+        "SV",
+        "sK",
+        "num",
+        "out"
+      ]
+    },
+    {
+      "module": "bf_h_linear8_pool_1",
+      "pool_id": "pool_1",
+      "word_width": 32,
+      "physical_depth": 128,
+      "banks": 1,
+      "replicas": 1,
+      "bank_function": "cyclic_mod",
+      "replication_policy": null,
+      "routing": "rotate",
+      "runs": 1,
+      "strides": [
+        1,
+        1
+      ],
+      "predicted_bram36": 1,
+      "nreq": 2,
+      "tensors": [
+        "inv"
+      ]
+    }
+  ]
+}

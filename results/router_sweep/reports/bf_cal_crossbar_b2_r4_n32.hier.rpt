@@ -1,0 +1,47 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2024.1 (win64) Build 5076996 Wed May 22 18:37:14 MDT 2024
+| Date         : Thu Sep  3 12:57:51 2026
+| Host         : anonymized running 64-bit major release  (build 9200)
+| Command      : report_utilization -hierarchical -file C:/BF_RTL_v8/barrierflow_rtl/syn/reports/bf_cal_crossbar_b2_r4_n32.hier.rpt
+| Design       : bf_cal_crossbar_b2_r4_n32
+| Device       : xc7a100tcsg324-1
+| Speed File   : -1
+| Design State : Synthesized
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++-------------------------------+------------------+------------+------------+---------+------+-----+--------+--------+------------+
+|            Instance           |      Module      | Total LUTs | Logic LUTs | LUTRAMs | SRLs | FFs | RAMB36 | RAMB18 | DSP Blocks |
++-------------------------------+------------------+------------+------------+---------+------+-----+--------+--------+------------+
+| bf_cal_crossbar_b2_r4_n32     |            (top) |      13686 |      13686 |       0 |    0 | 605 |     16 |      0 |          0 |
+|   (bf_cal_crossbar_b2_r4_n32) |            (top) |        576 |        576 |       0 |    0 | 251 |      0 |      0 |          0 |
+|   u_pool                      |          bf_pool |      13110 |      13110 |       0 |    0 | 354 |     16 |      0 |          0 |
+|     (u_pool)                  |          bf_pool |       2043 |       2043 |       0 |    0 |  83 |      0 |      0 |          0 |
+|     g_replica[0].u_mem        |    bf_banked_mem |       2999 |       2999 |       0 |    0 |  73 |      4 |      0 |          0 |
+|       (g_replica[0].u_mem)    |    bf_banked_mem |       2999 |       2999 |       0 |    0 |  73 |      0 |      0 |          0 |
+|       g_bank[0].u_bank        |   bf_tdp_bram__1 |          0 |          0 |       0 |    0 |   0 |      2 |      0 |          0 |
+|       g_bank[1].u_bank        |      bf_tdp_bram |          0 |          0 |       0 |    0 |   0 |      2 |      0 |          0 |
+|     g_replica[1].u_mem        | bf_banked_mem__1 |       2315 |       2315 |       0 |    0 |  70 |      4 |      0 |          0 |
+|       (g_replica[1].u_mem)    | bf_banked_mem__1 |       2315 |       2315 |       0 |    0 |  70 |      0 |      0 |          0 |
+|       g_bank[0].u_bank        |   bf_tdp_bram__3 |          0 |          0 |       0 |    0 |   0 |      2 |      0 |          0 |
+|       g_bank[1].u_bank        |   bf_tdp_bram__2 |          0 |          0 |       0 |    0 |   0 |      2 |      0 |          0 |
+|     g_replica[2].u_mem        | bf_banked_mem__2 |       2904 |       2904 |       0 |    0 |  65 |      4 |      0 |          0 |
+|       (g_replica[2].u_mem)    | bf_banked_mem__2 |       2904 |       2904 |       0 |    0 |  65 |      0 |      0 |          0 |
+|       g_bank[0].u_bank        |   bf_tdp_bram__5 |          0 |          0 |       0 |    0 |   0 |      2 |      0 |          0 |
+|       g_bank[1].u_bank        |   bf_tdp_bram__4 |          0 |          0 |       0 |    0 |   0 |      2 |      0 |          0 |
+|     g_replica[3].u_mem        | bf_banked_mem__3 |       2849 |       2849 |       0 |    0 |  63 |      4 |      0 |          0 |
+|       (g_replica[3].u_mem)    | bf_banked_mem__3 |       2849 |       2849 |       0 |    0 |  63 |      0 |      0 |          0 |
+|       g_bank[0].u_bank        |   bf_tdp_bram__7 |          0 |          0 |       0 |    0 |   0 |      2 |      0 |          0 |
+|       g_bank[1].u_bank        |   bf_tdp_bram__6 |          0 |          0 |       0 |    0 |   0 |      2 |      0 |          0 |
++-------------------------------+------------------+------------+------------+---------+------+-----+--------+--------+------------+
+
+

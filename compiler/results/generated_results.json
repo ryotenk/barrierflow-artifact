@@ -1,0 +1,1058 @@
+{
+  "backend_requested": "ortools",
+  "target": "xc7a100t",
+  "workloads": {
+    "linear_128_64_64": {
+      "sequential": {
+        "makespan": 72557,
+        "bram": 112,
+        "dsp": 64,
+        "violations": 0,
+        "feasible": true,
+        "solver_status": "N/A",
+        "solver_backend": "N/A",
+        "resource_usage": {
+          "dsp": 64,
+          "lut": 5919,
+          "ff": 4384,
+          "bram": 112,
+          "lutram": 1040
+        }
+      },
+      "parallel_ideal": {
+        "makespan": 70941,
+        "bram": null,
+        "dsp": null,
+        "violations": 6340,
+        "feasible": false,
+        "solver_status": "N/A",
+        "solver_backend": "N/A",
+        "resource_usage": null
+      },
+      "parallel_naive": {
+        "makespan": 70941,
+        "bram": 95,
+        "dsp": 64,
+        "violations": 6340,
+        "feasible": false,
+        "solver_status": "N/A",
+        "solver_backend": "N/A",
+        "resource_usage": {
+          "dsp": 64,
+          "lut": 5407,
+          "ff": 4384,
+          "bram": 95,
+          "lutram": 1040
+        }
+      },
+      "heuristic_bank": {
+        "makespan": 70941,
+        "bram": 160,
+        "dsp": 64,
+        "violations": 1024,
+        "feasible": false,
+        "solver_status": "N/A",
+        "solver_backend": "N/A",
+        "resource_usage": {
+          "dsp": 64,
+          "lut": 8991,
+          "ff": 4384,
+          "bram": 160,
+          "lutram": 1040
+        }
+      },
+      "heuristic_mirror": {
+        "makespan": 70941,
+        "bram": 224,
+        "dsp": 64,
+        "violations": 3968,
+        "feasible": false,
+        "solver_status": "N/A",
+        "solver_backend": "N/A",
+        "resource_usage": {
+          "dsp": 64,
+          "lut": 7967,
+          "ff": 4384,
+          "bram": 224,
+          "lutram": 1040
+        }
+      },
+      "barrierflow": {
+        "makespan": 70941,
+        "bram": 131,
+        "dsp": 49,
+        "violations": 0,
+        "feasible": true,
+        "solver_status": "OPTIMAL",
+        "solver_backend": "ortools",
+        "resource_usage": {
+          "dsp": 49,
+          "lut": 5247,
+          "ff": 3200,
+          "bram": 131,
+          "lutram": 1040
+        }
+      }
+    },
+    "dense_64_32": {
+      "sequential": {
+        "makespan": 18520,
+        "bram": 52,
+        "dsp": 48,
+        "violations": 0,
+        "feasible": true,
+        "solver_status": "N/A",
+        "solver_backend": "N/A",
+        "resource_usage": {
+          "dsp": 48,
+          "lut": 5519,
+          "ff": 3872,
+          "bram": 52,
+          "lutram": 1024
+        }
+      },
+      "parallel_ideal": {
+        "makespan": 18222,
+        "bram": null,
+        "dsp": null,
+        "violations": 1972,
+        "feasible": false,
+        "solver_status": "N/A",
+        "solver_backend": "N/A",
+        "resource_usage": null
+      },
+      "parallel_naive": {
+        "makespan": 18222,
+        "bram": 52,
+        "dsp": 48,
+        "violations": 1972,
+        "feasible": false,
+        "solver_status": "N/A",
+        "solver_backend": "N/A",
+        "resource_usage": {
+          "dsp": 48,
+          "lut": 4879,
+          "ff": 3872,
+          "bram": 52,
+          "lutram": 1024
+        }
+      },
+      "heuristic_bank": {
+        "makespan": 18222,
+        "bram": 136,
+        "dsp": 48,
+        "violations": 256,
+        "feasible": false,
+        "solver_status": "N/A",
+        "solver_backend": "N/A",
+        "resource_usage": {
+          "dsp": 48,
+          "lut": 8207,
+          "ff": 3872,
+          "bram": 136,
+          "lutram": 1024
+        }
+      },
+      "heuristic_mirror": {
+        "makespan": 18222,
+        "bram": 136,
+        "dsp": 48,
+        "violations": 768,
+        "feasible": false,
+        "solver_status": "N/A",
+        "solver_backend": "N/A",
+        "resource_usage": {
+          "dsp": 48,
+          "lut": 7439,
+          "ff": 3872,
+          "bram": 136,
+          "lutram": 1024
+        }
+      },
+      "barrierflow": {
+        "makespan": 18222,
+        "bram": 52,
+        "dsp": 48,
+        "violations": 0,
+        "feasible": true,
+        "solver_status": "OPTIMAL",
+        "solver_backend": "ortools",
+        "resource_usage": {
+          "dsp": 48,
+          "lut": 5519,
+          "ff": 3872,
+          "bram": 52,
+          "lutram": 1024
+        }
+      }
+    },
+    "nystrom_64_32_16": {
+      "sequential": {
+        "makespan": 11029,
+        "bram": 112,
+        "dsp": 96,
+        "violations": 0,
+        "feasible": true,
+        "solver_status": "N/A",
+        "solver_backend": "N/A",
+        "resource_usage": {
+          "dsp": 96,
+          "lut": 8832,
+          "ff": 6656,
+          "bram": 112,
+          "lutram": 1664
+        }
+      },
+      "parallel_ideal": {
+        "makespan": 6898,
+        "bram": null,
+        "dsp": null,
+        "violations": 864,
+        "feasible": false,
+        "solver_status": "N/A",
+        "solver_backend": "N/A",
+        "resource_usage": null
+      },
+      "parallel_naive": {
+        "makespan": 6898,
+        "bram": 112,
+        "dsp": 96,
+        "violations": 864,
+        "feasible": false,
+        "solver_status": "N/A",
+        "solver_backend": "N/A",
+        "resource_usage": {
+          "dsp": 96,
+          "lut": 8320,
+          "ff": 6656,
+          "bram": 112,
+          "lutram": 1664
+        }
+      },
+      "heuristic_bank": {
+        "makespan": 6898,
+        "bram": 248,
+        "dsp": 96,
+        "violations": 128,
+        "feasible": false,
+        "solver_status": "N/A",
+        "solver_backend": "N/A",
+        "resource_usage": {
+          "dsp": 96,
+          "lut": 13184,
+          "ff": 6656,
+          "bram": 248,
+          "lutram": 1664
+        }
+      },
+      "heuristic_mirror": {
+        "makespan": 6898,
+        "bram": 232,
+        "dsp": 96,
+        "violations": 320,
+        "feasible": false,
+        "solver_status": "N/A",
+        "solver_backend": "N/A",
+        "resource_usage": {
+          "dsp": 96,
+          "lut": 11648,
+          "ff": 6656,
+          "bram": 232,
+          "lutram": 1664
+        }
+      },
+      "barrierflow": {
+        "makespan": 6898,
+        "bram": 132,
+        "dsp": 84,
+        "violations": 0,
+        "feasible": true,
+        "solver_status": "OPTIMAL",
+        "solver_backend": "ortools",
+        "resource_usage": {
+          "dsp": 84,
+          "lut": 8096,
+          "ff": 5408,
+          "bram": 132,
+          "lutram": 1664
+        }
+      }
+    },
+    "multiquery_h2": {
+      "sequential": {
+        "makespan": 14554,
+        "bram": 108,
+        "dsp": 112,
+        "violations": 0,
+        "feasible": true,
+        "solver_status": "N/A",
+        "solver_backend": "N/A",
+        "resource_usage": {
+          "dsp": 112,
+          "lut": 10174,
+          "ff": 7744,
+          "bram": 108,
+          "lutram": 1568
+        }
+      },
+      "parallel_ideal": {
+        "makespan": 9198,
+        "bram": null,
+        "dsp": null,
+        "violations": 1146,
+        "feasible": false,
+        "solver_status": "N/A",
+        "solver_backend": "N/A",
+        "resource_usage": null
+      },
+      "parallel_naive": {
+        "makespan": 9198,
+        "bram": 104,
+        "dsp": 112,
+        "violations": 1146,
+        "feasible": false,
+        "solver_status": "N/A",
+        "solver_backend": "N/A",
+        "resource_usage": {
+          "dsp": 112,
+          "lut": 9278,
+          "ff": 7744,
+          "bram": 104,
+          "lutram": 1568
+        }
+      },
+      "heuristic_bank": {
+        "makespan": 9198,
+        "bram": 272,
+        "dsp": 112,
+        "violations": 128,
+        "feasible": false,
+        "solver_status": "N/A",
+        "solver_backend": "N/A",
+        "resource_usage": {
+          "dsp": 112,
+          "lut": 15422,
+          "ff": 7744,
+          "bram": 272,
+          "lutram": 1568
+        }
+      },
+      "heuristic_mirror": {
+        "makespan": 9198,
+        "bram": 264,
+        "dsp": 112,
+        "violations": 512,
+        "feasible": false,
+        "solver_status": "N/A",
+        "solver_backend": "N/A",
+        "resource_usage": {
+          "dsp": 112,
+          "lut": 14142,
+          "ff": 7744,
+          "bram": 264,
+          "lutram": 1568
+        }
+      },
+      "barrierflow": {
+        "makespan": 9198,
+        "bram": 128,
+        "dsp": 112,
+        "violations": 0,
+        "feasible": true,
+        "solver_status": "OPTIMAL",
+        "solver_backend": "ortools",
+        "resource_usage": {
+          "dsp": 112,
+          "lut": 10302,
+          "ff": 7744,
+          "bram": 128,
+          "lutram": 1568
+        }
+      }
+    },
+    "multiquery_h3": {
+      "sequential": {
+        "makespan": 20407,
+        "bram": 132,
+        "dsp": 148,
+        "violations": 0,
+        "feasible": true,
+        "solver_status": "N/A",
+        "solver_backend": "N/A",
+        "resource_usage": {
+          "dsp": 148,
+          "lut": 12893,
+          "ff": 10336,
+          "bram": 132,
+          "lutram": 2096
+        }
+      },
+      "parallel_ideal": {
+        "makespan": 9343,
+        "bram": null,
+        "dsp": null,
+        "violations": 1290,
+        "feasible": false,
+        "solver_status": "N/A",
+        "solver_backend": "N/A",
+        "resource_usage": null
+      },
+      "parallel_naive": {
+        "makespan": 9343,
+        "bram": 146,
+        "dsp": 160,
+        "violations": 1290,
+        "feasible": false,
+        "solver_status": "N/A",
+        "solver_backend": "N/A",
+        "resource_usage": {
+          "dsp": 160,
+          "lut": 13149,
+          "ff": 11104,
+          "bram": 146,
+          "lutram": 2096
+        }
+      },
+      "heuristic_bank": {
+        "makespan": 9343,
+        "bram": 384,
+        "dsp": 160,
+        "violations": 260,
+        "feasible": false,
+        "solver_status": "N/A",
+        "solver_backend": "N/A",
+        "resource_usage": {
+          "dsp": 160,
+          "lut": 21853,
+          "ff": 11104,
+          "bram": 384,
+          "lutram": 2096
+        }
+      },
+      "heuristic_mirror": {
+        "makespan": 9343,
+        "bram": 376,
+        "dsp": 160,
+        "violations": 644,
+        "feasible": false,
+        "solver_status": "N/A",
+        "solver_backend": "N/A",
+        "resource_usage": {
+          "dsp": 160,
+          "lut": 20317,
+          "ff": 11104,
+          "bram": 376,
+          "lutram": 2096
+        }
+      },
+      "barrierflow": {
+        "makespan": 13829,
+        "bram": 134,
+        "dsp": 87,
+        "violations": 0,
+        "feasible": true,
+        "solver_status": "OPTIMAL",
+        "solver_backend": "ortools",
+        "resource_usage": {
+          "dsp": 87,
+          "lut": 9286,
+          "ff": 6496,
+          "bram": 134,
+          "lutram": 2096
+        }
+      }
+    },
+    "synthetic_2br_4096": {
+      "sequential": {
+        "makespan": 3087,
+        "bram": 12,
+        "dsp": 0,
+        "violations": 0,
+        "feasible": true,
+        "solver_status": "N/A",
+        "solver_backend": "N/A",
+        "resource_usage": {
+          "dsp": 0,
+          "lut": 576,
+          "ff": 384,
+          "bram": 12,
+          "lutram": 0
+        }
+      },
+      "parallel_ideal": {
+        "makespan": 2058,
+        "bram": null,
+        "dsp": null,
+        "violations": 2056,
+        "feasible": false,
+        "solver_status": "N/A",
+        "solver_backend": "N/A",
+        "resource_usage": null
+      },
+      "parallel_naive": {
+        "makespan": 2058,
+        "bram": 16,
+        "dsp": 0,
+        "violations": 2056,
+        "feasible": false,
+        "solver_status": "N/A",
+        "solver_backend": "N/A",
+        "resource_usage": {
+          "dsp": 0,
+          "lut": 384,
+          "ff": 384,
+          "bram": 16,
+          "lutram": 0
+        }
+      },
+      "heuristic_bank": {
+        "makespan": 2058,
+        "bram": 16,
+        "dsp": 0,
+        "violations": 0,
+        "feasible": true,
+        "solver_status": "N/A",
+        "solver_backend": "N/A",
+        "resource_usage": {
+          "dsp": 0,
+          "lut": 832,
+          "ff": 384,
+          "bram": 16,
+          "lutram": 0
+        }
+      },
+      "heuristic_mirror": {
+        "makespan": 2058,
+        "bram": 28,
+        "dsp": 0,
+        "violations": 0,
+        "feasible": true,
+        "solver_status": "N/A",
+        "solver_backend": "N/A",
+        "resource_usage": {
+          "dsp": 0,
+          "lut": 704,
+          "ff": 384,
+          "bram": 28,
+          "lutram": 0
+        }
+      },
+      "barrierflow": {
+        "makespan": 2058,
+        "bram": 16,
+        "dsp": 0,
+        "violations": 0,
+        "feasible": true,
+        "solver_status": "OPTIMAL",
+        "solver_backend": "ortools",
+        "resource_usage": {
+          "dsp": 0,
+          "lut": 704,
+          "ff": 384,
+          "bram": 16,
+          "lutram": 0
+        }
+      }
+    },
+    "synthetic_3br_4096": {
+      "sequential": {
+        "makespan": 5145,
+        "bram": 20,
+        "dsp": 0,
+        "violations": 0,
+        "feasible": true,
+        "solver_status": "N/A",
+        "solver_backend": "N/A",
+        "resource_usage": {
+          "dsp": 0,
+          "lut": 832,
+          "ff": 640,
+          "bram": 20,
+          "lutram": 0
+        }
+      },
+      "parallel_ideal": {
+        "makespan": 3087,
+        "bram": null,
+        "dsp": null,
+        "violations": 3084,
+        "feasible": false,
+        "solver_status": "N/A",
+        "solver_backend": "N/A",
+        "resource_usage": null
+      },
+      "parallel_naive": {
+        "makespan": 3087,
+        "bram": 24,
+        "dsp": 0,
+        "violations": 3084,
+        "feasible": false,
+        "solver_status": "N/A",
+        "solver_backend": "N/A",
+        "resource_usage": {
+          "dsp": 0,
+          "lut": 640,
+          "ff": 640,
+          "bram": 24,
+          "lutram": 0
+        }
+      },
+      "heuristic_bank": {
+        "makespan": 3087,
+        "bram": 28,
+        "dsp": 0,
+        "violations": 1024,
+        "feasible": false,
+        "solver_status": "N/A",
+        "solver_backend": "N/A",
+        "resource_usage": {
+          "dsp": 0,
+          "lut": 1472,
+          "ff": 640,
+          "bram": 28,
+          "lutram": 0
+        }
+      },
+      "heuristic_mirror": {
+        "makespan": 3087,
+        "bram": 36,
+        "dsp": 0,
+        "violations": 1024,
+        "feasible": false,
+        "solver_status": "N/A",
+        "solver_backend": "N/A",
+        "resource_usage": {
+          "dsp": 0,
+          "lut": 1216,
+          "ff": 640,
+          "bram": 36,
+          "lutram": 0
+        }
+      },
+      "barrierflow": {
+        "makespan": 3087,
+        "bram": 24,
+        "dsp": 0,
+        "violations": 0,
+        "feasible": true,
+        "solver_status": "OPTIMAL",
+        "solver_backend": "ortools",
+        "resource_usage": {
+          "dsp": 0,
+          "lut": 1024,
+          "ff": 640,
+          "bram": 24,
+          "lutram": 0
+        }
+      }
+    },
+    "synthetic_4br_4096": {
+      "sequential": {
+        "makespan": 7203,
+        "bram": 24,
+        "dsp": 0,
+        "violations": 0,
+        "feasible": true,
+        "solver_status": "N/A",
+        "solver_backend": "N/A",
+        "resource_usage": {
+          "dsp": 0,
+          "lut": 1152,
+          "ff": 896,
+          "bram": 24,
+          "lutram": 0
+        }
+      },
+      "parallel_ideal": {
+        "makespan": 4116,
+        "bram": null,
+        "dsp": null,
+        "violations": 4112,
+        "feasible": false,
+        "solver_status": "N/A",
+        "solver_backend": "N/A",
+        "resource_usage": null
+      },
+      "parallel_naive": {
+        "makespan": 4116,
+        "bram": 32,
+        "dsp": 0,
+        "violations": 4112,
+        "feasible": false,
+        "solver_status": "N/A",
+        "solver_backend": "N/A",
+        "resource_usage": {
+          "dsp": 0,
+          "lut": 896,
+          "ff": 896,
+          "bram": 32,
+          "lutram": 0
+        }
+      },
+      "heuristic_bank": {
+        "makespan": 4116,
+        "bram": 36,
+        "dsp": 0,
+        "violations": 1024,
+        "feasible": false,
+        "solver_status": "N/A",
+        "solver_backend": "N/A",
+        "resource_usage": {
+          "dsp": 0,
+          "lut": 1984,
+          "ff": 896,
+          "bram": 36,
+          "lutram": 0
+        }
+      },
+      "heuristic_mirror": {
+        "makespan": 4116,
+        "bram": 44,
+        "dsp": 0,
+        "violations": 1024,
+        "feasible": false,
+        "solver_status": "N/A",
+        "solver_backend": "N/A",
+        "resource_usage": {
+          "dsp": 0,
+          "lut": 1728,
+          "ff": 896,
+          "bram": 44,
+          "lutram": 0
+        }
+      },
+      "barrierflow": {
+        "makespan": 4116,
+        "bram": 28,
+        "dsp": 0,
+        "violations": 0,
+        "feasible": true,
+        "solver_status": "OPTIMAL",
+        "solver_backend": "ortools",
+        "resource_usage": {
+          "dsp": 0,
+          "lut": 1344,
+          "ff": 896,
+          "bram": 28,
+          "lutram": 0
+        }
+      }
+    },
+    "synthetic_2br_8192": {
+      "sequential": {
+        "makespan": 6159,
+        "bram": 24,
+        "dsp": 0,
+        "violations": 0,
+        "feasible": true,
+        "solver_status": "N/A",
+        "solver_backend": "N/A",
+        "resource_usage": {
+          "dsp": 0,
+          "lut": 576,
+          "ff": 384,
+          "bram": 24,
+          "lutram": 0
+        }
+      },
+      "parallel_ideal": {
+        "makespan": 4106,
+        "bram": null,
+        "dsp": null,
+        "violations": 4104,
+        "feasible": false,
+        "solver_status": "N/A",
+        "solver_backend": "N/A",
+        "resource_usage": null
+      },
+      "parallel_naive": {
+        "makespan": 4106,
+        "bram": 32,
+        "dsp": 0,
+        "violations": 4104,
+        "feasible": false,
+        "solver_status": "N/A",
+        "solver_backend": "N/A",
+        "resource_usage": {
+          "dsp": 0,
+          "lut": 384,
+          "ff": 384,
+          "bram": 32,
+          "lutram": 0
+        }
+      },
+      "heuristic_bank": {
+        "makespan": 4106,
+        "bram": 32,
+        "dsp": 0,
+        "violations": 0,
+        "feasible": true,
+        "solver_status": "N/A",
+        "solver_backend": "N/A",
+        "resource_usage": {
+          "dsp": 0,
+          "lut": 832,
+          "ff": 384,
+          "bram": 32,
+          "lutram": 0
+        }
+      },
+      "heuristic_mirror": {
+        "makespan": 4106,
+        "bram": 56,
+        "dsp": 0,
+        "violations": 0,
+        "feasible": true,
+        "solver_status": "N/A",
+        "solver_backend": "N/A",
+        "resource_usage": {
+          "dsp": 0,
+          "lut": 704,
+          "ff": 384,
+          "bram": 56,
+          "lutram": 0
+        }
+      },
+      "barrierflow": {
+        "makespan": 4106,
+        "bram": 24,
+        "dsp": 0,
+        "violations": 0,
+        "feasible": true,
+        "solver_status": "OPTIMAL",
+        "solver_backend": "ortools",
+        "resource_usage": {
+          "dsp": 0,
+          "lut": 640,
+          "ff": 384,
+          "bram": 24,
+          "lutram": 0
+        }
+      }
+    }
+  },
+  "ablation_rq3_aliasing": {
+    "pool_words_aliased": 28800,
+    "pool_words_distinct": 45376,
+    "words_saved": 16576,
+    "percent_saved": 36.530324400564176,
+    "bram_aliased": 100,
+    "bram_distinct": 116,
+    "bram_saved": 16
+  },
+  "ablation_rq4_joint": {
+    "compute_only": {
+      "name": "Compute-only",
+      "makespan": 73740,
+      "bram": 34,
+      "dsp": 14,
+      "feasible": true,
+      "detail": "memory frozen at one unbanked B=1/R=1 pool per tensor; scheduler free (status=OPTIMAL); violations=0; budget=OK"
+    },
+    "memory_only": {
+      "name": "Memory-only",
+      "makespan": 9198,
+      "bram": 128,
+      "dsp": 112,
+      "feasible": true,
+      "detail": "schedule frozen at ASAP fastest configs; memory planner free; violations=0; budget=OK"
+    },
+    "joint": {
+      "name": "Joint",
+      "makespan": 9198,
+      "bram": 128,
+      "dsp": 112,
+      "feasible": true,
+      "detail": "alternating optimizer; backend=ortools; status=OPTIMAL; violations=0; budget=OK"
+    }
+  },
+  "optimality_gaps": [
+    {
+      "branches": 2,
+      "work": 16,
+      "ops": 3,
+      "heuristic": 18,
+      "optimum": 18,
+      "gap": 1.0,
+      "exhausted": true,
+      "evaluations": 92
+    },
+    {
+      "branches": 2,
+      "work": 24,
+      "ops": 3,
+      "heuristic": 22,
+      "optimum": 22,
+      "gap": 1.0,
+      "exhausted": true,
+      "evaluations": 6
+    },
+    {
+      "branches": 2,
+      "work": 32,
+      "ops": 3,
+      "heuristic": 26,
+      "optimum": 26,
+      "gap": 1.0,
+      "exhausted": true,
+      "evaluations": 123
+    },
+    {
+      "branches": 3,
+      "work": 12,
+      "ops": 5,
+      "heuristic": 24,
+      "optimum": 24,
+      "gap": 1.0,
+      "exhausted": true,
+      "evaluations": 90
+    },
+    {
+      "branches": 3,
+      "work": 16,
+      "ops": 5,
+      "heuristic": 27,
+      "optimum": 27,
+      "gap": 1.0,
+      "exhausted": true,
+      "evaluations": 113
+    },
+    {
+      "branches": 4,
+      "work": 12,
+      "ops": 7,
+      "heuristic": 32,
+      "optimum": 32,
+      "gap": 1.0,
+      "exhausted": true,
+      "evaluations": 4325
+    }
+  ],
+  "streaming_ablation": [
+    {
+      "workload": "synthetic_2br",
+      "fifos": 2,
+      "materialized_makespan": 2058,
+      "materialized_bram": 16,
+      "streamed_makespan": 1034,
+      "streamed_bram": 8,
+      "fifo_depths": {
+        "br0_out": 4,
+        "br1_out": 4
+      },
+      "verified": true,
+      "chosen": "streamed"
+    },
+    {
+      "workload": "synthetic_3br",
+      "fifos": 4,
+      "materialized_makespan": 3087,
+      "materialized_bram": 24,
+      "streamed_makespan": 1039,
+      "streamed_bram": 12,
+      "fifo_depths": {
+        "br0_out": 4,
+        "br1_out": 4,
+        "br2_out": 24,
+        "join_add_1": 4
+      },
+      "verified": true,
+      "chosen": "streamed"
+    },
+    {
+      "workload": "synthetic_4br",
+      "fifos": 6,
+      "materialized_makespan": 4116,
+      "materialized_bram": 28,
+      "streamed_makespan": 1044,
+      "streamed_bram": 12,
+      "fifo_depths": {
+        "br0_out": 4,
+        "br1_out": 4,
+        "br2_out": 24,
+        "br3_out": 44,
+        "join_add_1": 4,
+        "join_add_2": 4
+      },
+      "verified": true,
+      "chosen": "streamed"
+    },
+    {
+      "workload": "dense_64_32",
+      "fifos": 2,
+      "materialized_makespan": 18222,
+      "materialized_bram": 52,
+      "streamed_makespan": 18089,
+      "streamed_bram": 49,
+      "fifo_depths": {
+        "rowsum": 16,
+        "num": 1024
+      },
+      "verified": true,
+      "chosen": "streamed"
+    },
+    {
+      "workload": "linear_128_64_64",
+      "fifos": 0,
+      "materialized_makespan": 70941,
+      "materialized_bram": 131,
+      "streamed_makespan": null,
+      "streamed_bram": null,
+      "fifo_depths": {},
+      "verified": null,
+      "chosen": "materialized"
+    },
+    {
+      "workload": "multiquery_h2",
+      "fifos": 6,
+      "materialized_makespan": 9198,
+      "materialized_bram": 128,
+      "streamed_makespan": 8937,
+      "streamed_bram": 114,
+      "fifo_depths": {
+        "num0": 1024,
+        "den0": 32,
+        "acc0": 16,
+        "num1": 1024,
+        "den1": 32,
+        "acc1": 16
+      },
+      "verified": true,
+      "chosen": "streamed"
+    }
+  ],
+  "copy_replication_ablation": [
+    {
+      "replicas": 1,
+      "makespan": 9343,
+      "bram": 184,
+      "dsp": 160,
+      "status": "OPTIMAL",
+      "copy_latency": {},
+      "target": "xc7a200t"
+    },
+    {
+      "replicas": 2,
+      "makespan": 9408,
+      "bram": 208,
+      "dsp": 160,
+      "status": "OPTIMAL",
+      "copy_latency": {
+        "copy_SV_1": 65
+      },
+      "target": "xc7a200t"
+    },
+    {
+      "replicas": 3,
+      "makespan": 9408,
+      "bram": 216,
+      "dsp": 160,
+      "status": "OPTIMAL",
+      "copy_latency": {
+        "copy_SV_1": 65,
+        "copy_SV_2": 65
+      },
+      "target": "xc7a200t"
+    }
+  ]
+}

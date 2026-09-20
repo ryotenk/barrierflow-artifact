@@ -1,0 +1,422 @@
+{
+  "target": "xc7a100t",
+  "clock_ns": 10.0,
+  "memories": [
+    {
+      "pool_id": "pool_0",
+      "memory_class": "bram_tdp",
+      "peak_read": 32,
+      "peak_write": 32,
+      "peak_requests": 32,
+      "word_width": 32,
+      "physical_depth": 7712,
+      "banks": 16,
+      "replicas": 1,
+      "replication_policy": null,
+      "bank_function": "cyclic_mod",
+      "routing": "rotate",
+      "runs": 2,
+      "deal_static": false,
+      "strides": [
+        1,
+        1
+      ],
+      "local_address_function": "physical_addr // banks",
+      "bram_tiles": 16,
+      "lut_overhead": 4529,
+      "tensors": [
+        {
+          "name": "K",
+          "shape": [
+            64,
+            32
+          ],
+          "word_width": 32,
+          "size_words": 2112,
+          "base_address": 0
+        },
+        {
+          "name": "V",
+          "shape": [
+            64,
+            32
+          ],
+          "word_width": 32,
+          "size_words": 2112,
+          "base_address": 2112
+        },
+        {
+          "name": "Qtil",
+          "shape": [
+            16,
+            32
+          ],
+          "word_width": 32,
+          "size_words": 512,
+          "base_address": 5840
+        },
+        {
+          "name": "Ktil",
+          "shape": [
+            16,
+            32
+          ],
+          "word_width": 32,
+          "size_words": 528,
+          "base_address": 5312
+        },
+        {
+          "name": "F",
+          "shape": [
+            64,
+            16
+          ],
+          "word_width": 32,
+          "size_words": 1088,
+          "base_address": 4224
+        },
+        {
+          "name": "B",
+          "shape": [
+            16,
+            64
+          ],
+          "word_width": 32,
+          "size_words": 1040,
+          "base_address": 6400
+        },
+        {
+          "name": "A",
+          "shape": [
+            16,
+            16
+          ],
+          "word_width": 32,
+          "size_words": 272,
+          "base_address": 4224
+        },
+        {
+          "name": "Ainv",
+          "shape": [
+            16,
+            16
+          ],
+          "word_width": 32,
+          "size_words": 272,
+          "base_address": 7440
+        },
+        {
+          "name": "BV",
+          "shape": [
+            16,
+            32
+          ],
+          "word_width": 32,
+          "size_words": 528,
+          "base_address": 2112
+        },
+        {
+          "name": "FA",
+          "shape": [
+            64,
+            16
+          ],
+          "word_width": 32,
+          "size_words": 1088,
+          "base_address": 5312
+        },
+        {
+          "name": "out",
+          "shape": [
+            64,
+            32
+          ],
+          "word_width": 32,
+          "size_words": 2112,
+          "base_address": 0
+        }
+      ]
+    },
+    {
+      "pool_id": "pool_1",
+      "memory_class": "bram_tdp",
+      "peak_read": 16,
+      "peak_write": 0,
+      "peak_requests": 16,
+      "word_width": 32,
+      "physical_depth": 2112,
+      "banks": 16,
+      "replicas": 1,
+      "replication_policy": null,
+      "bank_function": "cyclic_mod",
+      "routing": "rotate",
+      "runs": 1,
+      "deal_static": false,
+      "strides": [
+        1,
+        1
+      ],
+      "local_address_function": "physical_addr // banks",
+      "bram_tiles": 16,
+      "lut_overhead": 2207,
+      "tensors": [
+        {
+          "name": "Q",
+          "shape": [
+            64,
+            32
+          ],
+          "word_width": 32,
+          "size_words": 2112,
+          "base_address": 0
+        }
+      ]
+    }
+  ],
+  "ops": [
+    {
+      "name": "aq",
+      "kind": "gemm",
+      "config_index": 4,
+      "lanes": 16,
+      "start_cycle": 0,
+      "finish_cycle": 598,
+      "latency": 598,
+      "engine": null,
+      "resources": {
+        "dsp": 16,
+        "lut": 1024,
+        "ff": 1024,
+        "local_bram": 16,
+        "local_lutram_luts": 128
+      },
+      "metadata": {
+        "M": 16,
+        "N": 16,
+        "K": 32,
+        "transpose_a": false,
+        "transpose_b": true,
+        "tile_m": 16,
+        "tile_n": 16,
+        "tile_k": 32,
+        "local_storage": "banked_tdp_A_B_plus_lutram_accumulator"
+      }
+    },
+    {
+      "name": "bq",
+      "kind": "gemm",
+      "config_index": 4,
+      "lanes": 16,
+      "start_cycle": 0,
+      "finish_cycle": 2310,
+      "latency": 2310,
+      "engine": null,
+      "resources": {
+        "dsp": 16,
+        "lut": 1024,
+        "ff": 1024,
+        "local_bram": 16,
+        "local_lutram_luts": 256
+      },
+      "metadata": {
+        "M": 16,
+        "N": 64,
+        "K": 32,
+        "transpose_a": false,
+        "transpose_b": true,
+        "tile_m": 16,
+        "tile_n": 32,
+        "tile_k": 32,
+        "local_storage": "banked_tdp_A_B_plus_lutram_accumulator"
+      }
+    },
+    {
+      "name": "fq",
+      "kind": "gemm",
+      "config_index": 4,
+      "lanes": 16,
+      "start_cycle": 0,
+      "finish_cycle": 2310,
+      "latency": 2310,
+      "engine": null,
+      "resources": {
+        "dsp": 16,
+        "lut": 1024,
+        "ff": 1024,
+        "local_bram": 16,
+        "local_lutram_luts": 256
+      },
+      "metadata": {
+        "M": 64,
+        "N": 16,
+        "K": 32,
+        "transpose_a": false,
+        "transpose_b": true,
+        "tile_m": 32,
+        "tile_n": 16,
+        "tile_k": 32,
+        "local_storage": "banked_tdp_A_B_plus_lutram_accumulator"
+      }
+    },
+    {
+      "name": "ai",
+      "kind": "ewise",
+      "config_index": 4,
+      "lanes": 16,
+      "start_cycle": 598,
+      "finish_cycle": 631,
+      "latency": 33,
+      "engine": null,
+      "resources": {
+        "dsp": 0,
+        "lut": 512,
+        "ff": 512,
+        "local_bram": 0,
+        "local_lutram_luts": 0
+      },
+      "metadata": {
+        "subtype": "reciprocal"
+      }
+    },
+    {
+      "name": "bv",
+      "kind": "gemm",
+      "config_index": 4,
+      "lanes": 16,
+      "start_cycle": 2310,
+      "finish_cycle": 4588,
+      "latency": 2278,
+      "engine": null,
+      "resources": {
+        "dsp": 16,
+        "lut": 1024,
+        "ff": 1024,
+        "local_bram": 16,
+        "local_lutram_luts": 256
+      },
+      "metadata": {
+        "M": 16,
+        "N": 32,
+        "K": 64,
+        "transpose_a": false,
+        "transpose_b": false,
+        "tile_m": 16,
+        "tile_n": 32,
+        "tile_k": 32,
+        "local_storage": "banked_tdp_A_B_plus_lutram_accumulator"
+      }
+    },
+    {
+      "name": "fa",
+      "kind": "gemm",
+      "config_index": 4,
+      "lanes": 16,
+      "start_cycle": 2310,
+      "finish_cycle": 3500,
+      "latency": 1190,
+      "engine": null,
+      "resources": {
+        "dsp": 16,
+        "lut": 1024,
+        "ff": 1024,
+        "local_bram": 16,
+        "local_lutram_luts": 256
+      },
+      "metadata": {
+        "M": 64,
+        "N": 16,
+        "K": 16,
+        "transpose_a": false,
+        "transpose_b": false,
+        "tile_m": 32,
+        "tile_n": 16,
+        "tile_k": 16,
+        "local_storage": "banked_tdp_A_B_plus_lutram_accumulator"
+      }
+    },
+    {
+      "name": "out",
+      "kind": "gemm",
+      "config_index": 4,
+      "lanes": 16,
+      "start_cycle": 4588,
+      "finish_cycle": 6898,
+      "latency": 2310,
+      "engine": null,
+      "resources": {
+        "dsp": 16,
+        "lut": 1024,
+        "ff": 1024,
+        "local_bram": 16,
+        "local_lutram_luts": 512
+      },
+      "metadata": {
+        "M": 64,
+        "N": 32,
+        "K": 16,
+        "transpose_a": false,
+        "transpose_b": false,
+        "tile_m": 32,
+        "tile_n": 32,
+        "tile_k": 16,
+        "local_storage": "banked_tdp_A_B_plus_lutram_accumulator"
+      }
+    }
+  ],
+  "dependencies": [
+    {
+      "producer": "fq",
+      "consumer": "fa",
+      "delay": 0,
+      "streamed": false,
+      "stream_offset": null
+    },
+    {
+      "producer": "bq",
+      "consumer": "bv",
+      "delay": 0,
+      "streamed": false,
+      "stream_offset": null
+    },
+    {
+      "producer": "aq",
+      "consumer": "ai",
+      "delay": 0,
+      "streamed": false,
+      "stream_offset": null
+    },
+    {
+      "producer": "ai",
+      "consumer": "fa",
+      "delay": 0,
+      "streamed": false,
+      "stream_offset": null
+    },
+    {
+      "producer": "bv",
+      "consumer": "out",
+      "delay": 0,
+      "streamed": false,
+      "stream_offset": null
+    },
+    {
+      "producer": "fa",
+      "consumer": "out",
+      "delay": 0,
+      "streamed": false,
+      "stream_offset": null
+    }
+  ],
+  "fifos": [],
+  "schedule_metadata": {
+    "makespan": 6898,
+    "solver_status": "OPTIMAL",
+    "external_bram": 32,
+    "total_bram": 128,
+    "total_dsp": 96,
+    "total_lut": 15056,
+    "total_ff": 6656,
+    "total_lutram_luts": 1664
+  },
+  "design": "nystrom"
+}

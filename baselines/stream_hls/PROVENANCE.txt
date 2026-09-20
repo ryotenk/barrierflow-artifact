@@ -1,0 +1,49 @@
+Stream-HLS source excerpts — provenance
+=======================================
+Repository : https://github.com/UCLA-VAST/Stream-HLS
+Revision   : 00c6219a82fc710492f4eb44e4f34836dfb19e08
+Commit date: 2025-07-31
+License    : MIT
+Retrieved  : 2026-09-12  (git clone --depth 1 --no-recurse-submodules)
+
+Excerpts are verbatim, unedited, at the line ranges below.
+
+  SingleStoreMultipleLoads.cpp.excerpt
+      lib/Transforms/ConvertToSingleProducerSingleConsumer.cpp:70-167
+      The multi-reader decision: one full-size alloc per affine.load.
+
+  ConvertToSPSC_driver.cpp.excerpt
+      lib/Transforms/ConvertToSingleProducerSingleConsumer.cpp:863-888
+      Pass driver — confirms SingleStoreMultipleLoads is enabled.
+
+  ConvertMemRefsToFIFOs_gate.cpp.excerpt
+      lib/Transforms/ConvertMemRefsToFIFOs.cpp:438-450
+      The single-load/single-store precondition for FIFO conversion.
+
+  createCombinedOptimizationPerformanceModel.cpp.excerpt
+      lib/Support/DFG.cpp:2577-2643
+      The whole MILP: permutation + tiling + timing, minimise latency.
+
+  DSPsConstraints.cpp.excerpt
+      lib/Support/DFG.cpp:2339-2363
+      The only resource constraint emitted: totalDSPs <= DSPs.
+
+  MemoryKind_declared_never_used.h.excerpt
+      include/streamhls/Dialect/Dataflow/Dataflow.h:37-59
+      Port taxonomy + five predicates that are declared, never defined,
+      never called anywhere in lib/, include/ or tools/.
+
+  MinimizeLocalBuffersNoPartition.cpp.excerpt
+      lib/Transforms/MinimizeBufferSizes.cpp:227-260
+      Intra-buffer footprint reduction; not inter-buffer sharing.
+
+Reproducing the negative results (counts, from the repository root):
+
+  # port predicates: 5 hits, all declarations in one header
+  grep -rIn "isRam1P\|isRam2P\|isRamS2P\|isRamT2P\|isDram" lib include tools
+
+  # BRAM / URAM / ports in the entire solver: 0
+  grep -c "BRAM\|URAM\|numPorts\|num_ports\|RAMB" lib/Support/DFG.cpp
+
+  # liveness: 5 hits, all getLiveIn for task-region formation
+  grep -rIn "Liveness\|liveness\|interference\|lifetime\|LiveRange" lib include tools

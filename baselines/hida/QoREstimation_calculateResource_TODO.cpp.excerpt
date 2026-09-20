@@ -1,0 +1,13 @@
+
+ResourceAttr ScaleHLSEstimator::calculateResource(Operation *funcOrLoop) {
+  // Calculate the static DSP and BRAM utilization.
+  int64_t dspNum = 0;
+  int64_t bramNum = 0;
+  funcOrLoop->walk([&](Operation *op) {
+    if (isa<func::CallOp>(op) || isNoTouch(op)) {
+      // TODO: For now, we consider the resource utilization of sub-fuctions are
+      // static and not shareable. But actually this is not the truth. The
+      // resource can be shared between different sub-functions to some extent,
+      // whose shareing scheme has not been characterized by the estimator.
+      if (auto resource = getResource(op))
+        dspNum += resource.getDsp();

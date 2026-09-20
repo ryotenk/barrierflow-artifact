@@ -1,0 +1,51 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2024.1 (win64) Build 5076996 Wed May 22 18:37:14 MDT 2024
+| Date         : Fri Sep  4 15:50:02 2026
+| Host         : anonymized running 64-bit major release  (build 9200)
+| Command      : report_utilization -hierarchical -file C:/BF_RTL_v10/barrierflow_rtl/syn/reports/bf_h_synth4br_pool_0.hier.rpt
+| Design       : bf_h_synth4br_pool_0
+| Device       : xc7a100tcsg324-1
+| Speed File   : -1
+| Design State : Synthesized
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++-----------------------------------+-------------------------------------+------------+------------+---------+------+-----+--------+--------+------------+
+|              Instance             |                Module               | Total LUTs | Logic LUTs | LUTRAMs | SRLs | FFs | RAMB36 | RAMB18 | DSP Blocks |
++-----------------------------------+-------------------------------------+------------+------------+---------+------+-----+--------+--------+------------+
+| bf_h_synth4br_pool_0              |                               (top) |       1098 |       1098 |       0 |    0 | 150 |      8 |      0 |          0 |
+|   (bf_h_synth4br_pool_0)          |                               (top) |        326 |        326 |       0 |    0 | 123 |      0 |      0 |          0 |
+|   u_pool                          |                             bf_pool |        772 |        772 |       0 |    0 |  27 |      8 |      0 |          0 |
+|     (u_pool)                      |                             bf_pool |         60 |         60 |       0 |    0 |   1 |      0 |      0 |          0 |
+|     g_replica[0].u_mem            |                    bf_banked_mem__1 |        356 |        356 |       0 |    0 |  13 |      4 |      0 |          0 |
+|       (g_replica[0].u_mem)        |                    bf_banked_mem__1 |         16 |         16 |       0 |    0 |  13 |      0 |      0 |          0 |
+|       g_bank[0].u_bank            |                      bf_tdp_bram__7 |          0 |          0 |       0 |    0 |   0 |      1 |      0 |          0 |
+|       g_bank[1].u_bank            |                      bf_tdp_bram__6 |          0 |          0 |       0 |    0 |   0 |      1 |      0 |          0 |
+|       g_bank[2].u_bank            |                      bf_tdp_bram__5 |          0 |          0 |       0 |    0 |   0 |      1 |      0 |          0 |
+|       g_bank[3].u_bank            |                      bf_tdp_bram__4 |          0 |          0 |       0 |    0 |   0 |      1 |      0 |          0 |
+|       g_rotate_net.g_fwd[0].u_fwd |                 bf_barrel_rotate__3 |         42 |         42 |       0 |    0 |   0 |      0 |      0 |          0 |
+|       g_rotate_net.g_fwd[0].u_ret | bf_barrel_rotate__parameterized0__3 |        128 |        128 |       0 |    0 |   0 |      0 |      0 |          0 |
+|       g_rotate_net.g_fwd[1].u_fwd |                 bf_barrel_rotate__2 |         42 |         42 |       0 |    0 |   0 |      0 |      0 |          0 |
+|       g_rotate_net.g_fwd[1].u_ret | bf_barrel_rotate__parameterized0__2 |        128 |        128 |       0 |    0 |   0 |      0 |      0 |          0 |
+|     g_replica[1].u_mem            |                       bf_banked_mem |        356 |        356 |       0 |    0 |  13 |      4 |      0 |          0 |
+|       (g_replica[1].u_mem)        |                       bf_banked_mem |         16 |         16 |       0 |    0 |  13 |      0 |      0 |          0 |
+|       g_bank[0].u_bank            |                      bf_tdp_bram__1 |          0 |          0 |       0 |    0 |   0 |      1 |      0 |          0 |
+|       g_bank[1].u_bank            |                      bf_tdp_bram__2 |          0 |          0 |       0 |    0 |   0 |      1 |      0 |          0 |
+|       g_bank[2].u_bank            |                      bf_tdp_bram__3 |          0 |          0 |       0 |    0 |   0 |      1 |      0 |          0 |
+|       g_bank[3].u_bank            |                         bf_tdp_bram |          0 |          0 |       0 |    0 |   0 |      1 |      0 |          0 |
+|       g_rotate_net.g_fwd[0].u_fwd |                 bf_barrel_rotate__1 |         42 |         42 |       0 |    0 |   0 |      0 |      0 |          0 |
+|       g_rotate_net.g_fwd[0].u_ret | bf_barrel_rotate__parameterized0__1 |        128 |        128 |       0 |    0 |   0 |      0 |      0 |          0 |
+|       g_rotate_net.g_fwd[1].u_fwd |                    bf_barrel_rotate |         42 |         42 |       0 |    0 |   0 |      0 |      0 |          0 |
+|       g_rotate_net.g_fwd[1].u_ret |    bf_barrel_rotate__parameterized0 |        128 |        128 |       0 |    0 |   0 |      0 |      0 |          0 |
++-----------------------------------+-------------------------------------+------------+------------+---------+------+-----+--------+--------+------------+
+
+

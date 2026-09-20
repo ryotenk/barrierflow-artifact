@@ -1,0 +1,11 @@
+  return ResourceAttr::get(funcOrLoop->getContext(), 0, dspNum, bramNum);
+}
+
+void ScaleHLSEstimator::estimateFunc(func::FuncOp func) {
+  initEstimator(func.front());
+  DT = DominanceInfo(func);
+
+  // Collect all memory access operations for later use.
+  MemAccessesMap map;
+  getMemAccessesMap(func.front(), map);
+

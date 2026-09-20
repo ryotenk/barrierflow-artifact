@@ -1,0 +1,951 @@
+{
+  "1": {
+    "description": "1 read/cycle, local BRAM (control)",
+    "report_found": true,
+    "report": {
+      "clk_target_ns": 10.0,
+      "clk_estimated_ns": 6.514,
+      "fmax_estimated_mhz": 153.5,
+      "latency_min": 4105,
+      "latency_max": 4105,
+      "pipeline_type": "no",
+      "util": {
+        "bram_18k": 8,
+        "dsp": 0,
+        "ff": 125,
+        "lut": 269,
+        "uram": 0
+      },
+      "bram36_equiv": 4,
+      "memories": [
+        {
+          "name": "A_U",
+          "module": "A_RAM_T2P_BRAM_1R1W",
+          "bram_18k": "8",
+          "words": "3072",
+          "bits": "32",
+          "banks": "1"
+        }
+      ],
+      "memory_total": {
+        "name": "Total",
+        "module": "",
+        "bram_18k": "8",
+        "words": "3072",
+        "bits": "32",
+        "banks": "1"
+      },
+      "loops": [
+        {
+          "name": "FILL",
+          "latency_min": "3072",
+          "latency_max": "3072",
+          "iter_latency": "2",
+          "ii_achieved": "1",
+          "ii_target": "1",
+          "trip_count": "3072",
+          "pipelined": "yes"
+        },
+        {
+          "name": "MAIN",
+          "latency_min": "1025",
+          "latency_max": "1025",
+          "iter_latency": "3",
+          "ii_achieved": "1",
+          "ii_target": "1",
+          "trip_count": "1024",
+          "pipelined": "yes"
+        }
+      ]
+    },
+    "messages": []
+  },
+  "2": {
+    "description": "2 reads/cycle, local BRAM",
+    "report_found": true,
+    "report": {
+      "clk_target_ns": 10.0,
+      "clk_estimated_ns": 6.514,
+      "fmax_estimated_mhz": 153.5,
+      "latency_min": 4105,
+      "latency_max": 4105,
+      "pipeline_type": "no",
+      "util": {
+        "bram_18k": 8,
+        "dsp": 0,
+        "ff": 199,
+        "lut": 386,
+        "uram": 0
+      },
+      "bram36_equiv": 4,
+      "memories": [
+        {
+          "name": "A_U",
+          "module": "A_RAM_T2P_BRAM_1R1W",
+          "bram_18k": "8",
+          "words": "3072",
+          "bits": "32",
+          "banks": "1"
+        }
+      ],
+      "memory_total": {
+        "name": "Total",
+        "module": "",
+        "bram_18k": "8",
+        "words": "3072",
+        "bits": "32",
+        "banks": "1"
+      },
+      "loops": [
+        {
+          "name": "FILL",
+          "latency_min": "3072",
+          "latency_max": "3072",
+          "iter_latency": "2",
+          "ii_achieved": "1",
+          "ii_target": "1",
+          "trip_count": "3072",
+          "pipelined": "yes"
+        },
+        {
+          "name": "MAIN",
+          "latency_min": "1025",
+          "latency_max": "1025",
+          "iter_latency": "3",
+          "ii_achieved": "1",
+          "ii_target": "1",
+          "trip_count": "1024",
+          "pipelined": "yes"
+        }
+      ]
+    },
+    "messages": []
+  },
+  "3": {
+    "description": "3 reads/cycle, local BRAM (disjoint thirds)",
+    "report_found": true,
+    "report": {
+      "clk_target_ns": 10.0,
+      "clk_estimated_ns": 6.768,
+      "fmax_estimated_mhz": 147.8,
+      "latency_min": 4108,
+      "latency_max": 4108,
+      "pipeline_type": "no",
+      "util": {
+        "bram_18k": 6,
+        "dsp": 2,
+        "ff": 437,
+        "lut": 872,
+        "uram": 0
+      },
+      "bram36_equiv": 3,
+      "memories": [
+        {
+          "name": "A_U",
+          "module": "A_RAM_T2P_BRAM_1R1W",
+          "bram_18k": "2",
+          "words": "1024",
+          "bits": "32",
+          "banks": "1"
+        },
+        {
+          "name": "A_1_U",
+          "module": "A_RAM_T2P_BRAM_1R1W",
+          "bram_18k": "2",
+          "words": "1024",
+          "bits": "32",
+          "banks": "1"
+        },
+        {
+          "name": "A_2_U",
+          "module": "A_RAM_T2P_BRAM_1R1W",
+          "bram_18k": "2",
+          "words": "1024",
+          "bits": "32",
+          "banks": "1"
+        }
+      ],
+      "memory_total": {
+        "name": "Total",
+        "module": "",
+        "bram_18k": "6",
+        "words": "3072",
+        "bits": "96",
+        "banks": "3"
+      },
+      "loops": [
+        {
+          "name": "FILL",
+          "latency_min": "3073",
+          "latency_max": "3073",
+          "iter_latency": "2",
+          "ii_achieved": "1",
+          "ii_target": "1",
+          "trip_count": "3072",
+          "pipelined": "yes"
+        },
+        {
+          "name": "MAIN",
+          "latency_min": "1027",
+          "latency_max": "1027",
+          "iter_latency": "5",
+          "ii_achieved": "1",
+          "ii_target": "1",
+          "trip_count": "1024",
+          "pipelined": "yes"
+        }
+      ]
+    },
+    "messages": []
+  },
+  "4": {
+    "description": "3 reads/cycle + cyclic factor=4 (naive partition)",
+    "report_found": true,
+    "report": {
+      "clk_target_ns": 10.0,
+      "clk_estimated_ns": 6.514,
+      "fmax_estimated_mhz": 153.5,
+      "latency_min": 5129,
+      "latency_max": 5129,
+      "pipeline_type": "no",
+      "util": {
+        "bram_18k": 8,
+        "dsp": 0,
+        "ff": 283,
+        "lut": 752,
+        "uram": 0
+      },
+      "bram36_equiv": 4,
+      "memories": [
+        {
+          "name": "A_U",
+          "module": "A_RAM_T2P_BRAM_1R1W",
+          "bram_18k": "2",
+          "words": "768",
+          "bits": "32",
+          "banks": "1"
+        },
+        {
+          "name": "A_1_U",
+          "module": "A_RAM_T2P_BRAM_1R1W",
+          "bram_18k": "2",
+          "words": "768",
+          "bits": "32",
+          "banks": "1"
+        },
+        {
+          "name": "A_2_U",
+          "module": "A_RAM_T2P_BRAM_1R1W",
+          "bram_18k": "2",
+          "words": "768",
+          "bits": "32",
+          "banks": "1"
+        },
+        {
+          "name": "A_3_U",
+          "module": "A_RAM_T2P_BRAM_1R1W",
+          "bram_18k": "2",
+          "words": "768",
+          "bits": "32",
+          "banks": "1"
+        }
+      ],
+      "memory_total": {
+        "name": "Total",
+        "module": "",
+        "bram_18k": "8",
+        "words": "3072",
+        "bits": "128",
+        "banks": "4"
+      },
+      "loops": [
+        {
+          "name": "FILL",
+          "latency_min": "3072",
+          "latency_max": "3072",
+          "iter_latency": "2",
+          "ii_achieved": "1",
+          "ii_target": "1",
+          "trip_count": "3072",
+          "pipelined": "yes"
+        },
+        {
+          "name": "MAIN",
+          "latency_min": "2049",
+          "latency_max": "2049",
+          "iter_latency": "4",
+          "ii_achieved": "2",
+          "ii_target": "1",
+          "trip_count": "1024",
+          "pipelined": "yes"
+        }
+      ]
+    },
+    "messages": [
+      "WARNING: [HLS 200-885] The II Violation in module 'probe_Pipeline_MAIN' (loop 'MAIN'): Unable to schedule 'load' operation 32 bit ('A_load_1', probe_shared_read.cpp:77) on array 'A' due to limited memory ports (II = 1). Please consider using a memory core with more ports or partitioning the array 'A'."
+    ]
+  },
+  "5": {
+    "description": "3 reads/cycle + cyclic factor=3 (correct partition)",
+    "report_found": true,
+    "report": {
+      "clk_target_ns": 10.0,
+      "clk_estimated_ns": 6.768,
+      "fmax_estimated_mhz": 147.8,
+      "latency_min": 4108,
+      "latency_max": 4108,
+      "pipeline_type": "no",
+      "util": {
+        "bram_18k": 6,
+        "dsp": 2,
+        "ff": 437,
+        "lut": 872,
+        "uram": 0
+      },
+      "bram36_equiv": 3,
+      "memories": [
+        {
+          "name": "A_U",
+          "module": "A_RAM_T2P_BRAM_1R1W",
+          "bram_18k": "2",
+          "words": "1024",
+          "bits": "32",
+          "banks": "1"
+        },
+        {
+          "name": "A_1_U",
+          "module": "A_RAM_T2P_BRAM_1R1W",
+          "bram_18k": "2",
+          "words": "1024",
+          "bits": "32",
+          "banks": "1"
+        },
+        {
+          "name": "A_2_U",
+          "module": "A_RAM_T2P_BRAM_1R1W",
+          "bram_18k": "2",
+          "words": "1024",
+          "bits": "32",
+          "banks": "1"
+        }
+      ],
+      "memory_total": {
+        "name": "Total",
+        "module": "",
+        "bram_18k": "6",
+        "words": "3072",
+        "bits": "96",
+        "banks": "3"
+      },
+      "loops": [
+        {
+          "name": "FILL",
+          "latency_min": "3073",
+          "latency_max": "3073",
+          "iter_latency": "2",
+          "ii_achieved": "1",
+          "ii_target": "1",
+          "trip_count": "3072",
+          "pipelined": "yes"
+        },
+        {
+          "name": "MAIN",
+          "latency_min": "1027",
+          "latency_max": "1027",
+          "iter_latency": "5",
+          "ii_achieved": "1",
+          "ii_target": "1",
+          "trip_count": "1024",
+          "pipelined": "yes"
+        }
+      ]
+    },
+    "messages": []
+  },
+  "6": {
+    "description": "3 reads/cycle, array is a top-level argument",
+    "report_found": true,
+    "report": {
+      "clk_target_ns": 10.0,
+      "clk_estimated_ns": 5.92,
+      "fmax_estimated_mhz": 168.9,
+      "latency_min": 2053,
+      "latency_max": 2053,
+      "pipeline_type": "no",
+      "util": {
+        "bram_18k": 0,
+        "dsp": 0,
+        "ff": 380,
+        "lut": 399,
+        "uram": 0
+      },
+      "bram36_equiv": 0,
+      "memories": [],
+      "memory_total": null,
+      "loops": [
+        {
+          "name": "MAIN",
+          "latency_min": "2049",
+          "latency_max": "2049",
+          "iter_latency": "4",
+          "ii_achieved": "2",
+          "ii_target": "1",
+          "trip_count": "1024",
+          "pipelined": "yes"
+        }
+      ]
+    },
+    "messages": [
+      "WARNING: [HLS 200-885] The II Violation in module 'probe_Pipeline_MAIN' (loop 'MAIN'): Unable to schedule 'load' operation 32 bit ('A_load_1', probe_shared_read.cpp:77) on array 'A' due to limited memory ports (II = 1). Please consider using a memory core with more ports or partitioning the array 'A'."
+    ]
+  },
+  "7": {
+    "description": "3 concurrent dataflow processes, argument array",
+    "report_found": false,
+    "report": null,
+    "messages": [
+      "ERROR: [HLS 200-779] Non-shared array 'A' failed dataflow checking: it can only have a single reader and a single writer.",
+      "ERROR: [HLS 200-70] Pre-synthesis failed."
+    ]
+  },
+  "8": {
+    "description": "3 concurrent dataflow processes, local array",
+    "report_found": false,
+    "report": null,
+    "messages": [
+      "ERROR: [HLS 200-779] Non-shared array 'A' (probe_shared_read.cpp:151) failed dataflow checking: it can only have a single reader and a single writer.",
+      "ERROR: [HLS 200-70] Pre-synthesis failed."
+    ]
+  },
+  "9": {
+    "description": "transposed read, pitch 64, cyclic factor=4",
+    "report_found": true,
+    "report": {
+      "clk_target_ns": 10.0,
+      "clk_estimated_ns": 6.514,
+      "fmax_estimated_mhz": 153.5,
+      "latency_min": 6154,
+      "latency_max": 6154,
+      "pipeline_type": "no",
+      "util": {
+        "bram_18k": 8,
+        "dsp": 0,
+        "ff": 310,
+        "lut": 976,
+        "uram": 0
+      },
+      "bram36_equiv": 4,
+      "memories": [
+        {
+          "name": "B_U",
+          "module": "B_RAM_T2P_BRAM_1R1W",
+          "bram_18k": "2",
+          "words": "1024",
+          "bits": "32",
+          "banks": "1"
+        },
+        {
+          "name": "B_1_U",
+          "module": "B_RAM_T2P_BRAM_1R1W",
+          "bram_18k": "2",
+          "words": "1024",
+          "bits": "32",
+          "banks": "1"
+        },
+        {
+          "name": "B_2_U",
+          "module": "B_RAM_T2P_BRAM_1R1W",
+          "bram_18k": "2",
+          "words": "1024",
+          "bits": "32",
+          "banks": "1"
+        },
+        {
+          "name": "B_3_U",
+          "module": "B_RAM_T2P_BRAM_1R1W",
+          "bram_18k": "2",
+          "words": "1024",
+          "bits": "32",
+          "banks": "1"
+        }
+      ],
+      "memory_total": {
+        "name": "Total",
+        "module": "",
+        "bram_18k": "8",
+        "words": "4096",
+        "bits": "128",
+        "banks": "4"
+      },
+      "loops": [
+        {
+          "name": "FILL",
+          "latency_min": "4096",
+          "latency_max": "4096",
+          "iter_latency": "2",
+          "ii_achieved": "1",
+          "ii_target": "1",
+          "trip_count": "4096",
+          "pipelined": "yes"
+        },
+        {
+          "name": "OUTER_INNER",
+          "latency_min": "2050",
+          "latency_max": "2050",
+          "iter_latency": "5",
+          "ii_achieved": "2",
+          "ii_target": "1",
+          "trip_count": "1024",
+          "pipelined": "yes"
+        }
+      ]
+    },
+    "messages": [
+      "INFO: [XFORM 203-11] Balancing expressions in function 'probe' (probe_shared_read.cpp:188:3)...3 expression(s) balanced.",
+      "INFO: [XFORM 203-541] Flattening a loop nest 'OUTER' (probe_shared_read.cpp:214:3) in function 'probe'.",
+      "WARNING: [HLS 200-885] The II Violation in module 'probe_Pipeline_OUTER_INNER' (loop 'OUTER_INNER'): Unable to schedule 'load' operation 32 bit ('B_load_1', probe_shared_read.cpp:219) on array 'B' due to limited memory ports (II = 1). Please consider using a memory core with more ports or partitioning the array 'B'."
+    ]
+  },
+  "10": {
+    "description": "transposed read, pitch 65 (padded), cyclic factor=4",
+    "report_found": true,
+    "report": {
+      "clk_target_ns": 10.0,
+      "clk_estimated_ns": 7.159,
+      "fmax_estimated_mhz": 139.7,
+      "latency_min": 5194,
+      "latency_max": 5194,
+      "pipeline_type": "no",
+      "util": {
+        "bram_18k": 16,
+        "dsp": 0,
+        "ff": 390,
+        "lut": 1022,
+        "uram": 0
+      },
+      "bram36_equiv": 8,
+      "memories": [
+        {
+          "name": "B_U",
+          "module": "B_RAM_T2P_BRAM_1R1W",
+          "bram_18k": "4",
+          "words": "1040",
+          "bits": "32",
+          "banks": "1"
+        },
+        {
+          "name": "B_1_U",
+          "module": "B_RAM_T2P_BRAM_1R1W",
+          "bram_18k": "4",
+          "words": "1040",
+          "bits": "32",
+          "banks": "1"
+        },
+        {
+          "name": "B_2_U",
+          "module": "B_RAM_T2P_BRAM_1R1W",
+          "bram_18k": "4",
+          "words": "1040",
+          "bits": "32",
+          "banks": "1"
+        },
+        {
+          "name": "B_3_U",
+          "module": "B_RAM_T2P_BRAM_1R1W",
+          "bram_18k": "4",
+          "words": "1040",
+          "bits": "32",
+          "banks": "1"
+        }
+      ],
+      "memory_total": {
+        "name": "Total",
+        "module": "",
+        "bram_18k": "16",
+        "words": "4160",
+        "bits": "128",
+        "banks": "4"
+      },
+      "loops": [
+        {
+          "name": "FILL",
+          "latency_min": "4160",
+          "latency_max": "4160",
+          "iter_latency": "2",
+          "ii_achieved": "1",
+          "ii_target": "1",
+          "trip_count": "4160",
+          "pipelined": "yes"
+        },
+        {
+          "name": "OUTER_INNER",
+          "latency_min": "1026",
+          "latency_max": "1026",
+          "iter_latency": "4",
+          "ii_achieved": "1",
+          "ii_target": "1",
+          "trip_count": "1024",
+          "pipelined": "yes"
+        }
+      ]
+    },
+    "messages": [
+      "INFO: [XFORM 203-11] Balancing expressions in function 'probe' (probe_shared_read.cpp:188:3)...3 expression(s) balanced.",
+      "INFO: [XFORM 203-541] Flattening a loop nest 'OUTER' (probe_shared_read.cpp:214:3) in function 'probe'."
+    ]
+  },
+  "11": {
+    "description": "row-major read, pitch 64, cyclic factor=4 (control)",
+    "report_found": true,
+    "report": {
+      "clk_target_ns": 10.0,
+      "clk_estimated_ns": 6.514,
+      "fmax_estimated_mhz": 153.5,
+      "latency_min": 5130,
+      "latency_max": 5130,
+      "pipeline_type": "no",
+      "util": {
+        "bram_18k": 8,
+        "dsp": 0,
+        "ff": 365,
+        "lut": 762,
+        "uram": 0
+      },
+      "bram36_equiv": 4,
+      "memories": [
+        {
+          "name": "B_U",
+          "module": "B_RAM_T2P_BRAM_1R1W",
+          "bram_18k": "2",
+          "words": "1024",
+          "bits": "32",
+          "banks": "1"
+        },
+        {
+          "name": "B_1_U",
+          "module": "B_RAM_T2P_BRAM_1R1W",
+          "bram_18k": "2",
+          "words": "1024",
+          "bits": "32",
+          "banks": "1"
+        },
+        {
+          "name": "B_2_U",
+          "module": "B_RAM_T2P_BRAM_1R1W",
+          "bram_18k": "2",
+          "words": "1024",
+          "bits": "32",
+          "banks": "1"
+        },
+        {
+          "name": "B_3_U",
+          "module": "B_RAM_T2P_BRAM_1R1W",
+          "bram_18k": "2",
+          "words": "1024",
+          "bits": "32",
+          "banks": "1"
+        }
+      ],
+      "memory_total": {
+        "name": "Total",
+        "module": "",
+        "bram_18k": "8",
+        "words": "4096",
+        "bits": "128",
+        "banks": "4"
+      },
+      "loops": [
+        {
+          "name": "FILL",
+          "latency_min": "4096",
+          "latency_max": "4096",
+          "iter_latency": "2",
+          "ii_achieved": "1",
+          "ii_target": "1",
+          "trip_count": "4096",
+          "pipelined": "yes"
+        },
+        {
+          "name": "OUTER_INNER",
+          "latency_min": "1026",
+          "latency_max": "1026",
+          "iter_latency": "4",
+          "ii_achieved": "1",
+          "ii_target": "1",
+          "trip_count": "1024",
+          "pipelined": "yes"
+        }
+      ]
+    },
+    "messages": [
+      "INFO: [XFORM 203-11] Balancing expressions in function 'probe' (probe_shared_read.cpp:188:3)...3 expression(s) balanced.",
+      "INFO: [XFORM 203-541] Flattening a loop nest 'OUTER' (probe_shared_read.cpp:202:3) in function 'probe'."
+    ]
+  },
+  "12": {
+    "description": "MIXED orders, pitch 64, no partition  <-- CORE PROBE",
+    "report_found": true,
+    "report": {
+      "clk_target_ns": 10.0,
+      "clk_estimated_ns": 6.569,
+      "fmax_estimated_mhz": 152.2,
+      "latency_min": 6171,
+      "latency_max": 6171,
+      "pipeline_type": "no",
+      "util": {
+        "bram_18k": 12,
+        "dsp": 4,
+        "ff": 1701,
+        "lut": 1810,
+        "uram": 0
+      },
+      "bram36_equiv": 6,
+      "memories": [
+        {
+          "name": "B_U",
+          "module": "B_RAM_T2P_BRAM_1R1W",
+          "bram_18k": "4",
+          "words": "1366",
+          "bits": "32",
+          "banks": "1"
+        },
+        {
+          "name": "B_1_U",
+          "module": "B_RAM_T2P_BRAM_1R1W",
+          "bram_18k": "4",
+          "words": "1366",
+          "bits": "32",
+          "banks": "1"
+        },
+        {
+          "name": "B_2_U",
+          "module": "B_RAM_T2P_BRAM_1R1W",
+          "bram_18k": "4",
+          "words": "1366",
+          "bits": "32",
+          "banks": "1"
+        }
+      ],
+      "memory_total": {
+        "name": "Total",
+        "module": "",
+        "bram_18k": "12",
+        "words": "4098",
+        "bits": "96",
+        "banks": "3"
+      },
+      "loops": [
+        {
+          "name": "FILL",
+          "latency_min": "4097",
+          "latency_max": "4097",
+          "iter_latency": "2",
+          "ii_achieved": "1",
+          "ii_target": "1",
+          "trip_count": "4096",
+          "pipelined": "yes"
+        },
+        {
+          "name": "OUTER_INNER",
+          "latency_min": "2066",
+          "latency_max": "2066",
+          "iter_latency": "20",
+          "ii_achieved": "1",
+          "ii_target": "1",
+          "trip_count": "2048",
+          "pipelined": "yes"
+        }
+      ]
+    },
+    "messages": [
+      "INFO: [XFORM 203-11] Balancing expressions in function 'probe' (probe_shared_read.cpp:267:3)...3 expression(s) balanced.",
+      "INFO: [XFORM 203-541] Flattening a loop nest 'OUTER' (probe_shared_read.cpp:281:3) in function 'probe'."
+    ]
+  },
+  "13": {
+    "description": "MIXED orders, pitch 64, cyclic factor=4",
+    "report_found": true,
+    "report": {
+      "clk_target_ns": 10.0,
+      "clk_estimated_ns": 6.514,
+      "fmax_estimated_mhz": 153.5,
+      "latency_min": 8202,
+      "latency_max": 8202,
+      "pipeline_type": "no",
+      "util": {
+        "bram_18k": 8,
+        "dsp": 0,
+        "ff": 389,
+        "lut": 1026,
+        "uram": 0
+      },
+      "bram36_equiv": 4,
+      "memories": [
+        {
+          "name": "B_U",
+          "module": "B_RAM_T2P_BRAM_1R1W",
+          "bram_18k": "2",
+          "words": "1024",
+          "bits": "32",
+          "banks": "1"
+        },
+        {
+          "name": "B_1_U",
+          "module": "B_RAM_T2P_BRAM_1R1W",
+          "bram_18k": "2",
+          "words": "1024",
+          "bits": "32",
+          "banks": "1"
+        },
+        {
+          "name": "B_2_U",
+          "module": "B_RAM_T2P_BRAM_1R1W",
+          "bram_18k": "2",
+          "words": "1024",
+          "bits": "32",
+          "banks": "1"
+        },
+        {
+          "name": "B_3_U",
+          "module": "B_RAM_T2P_BRAM_1R1W",
+          "bram_18k": "2",
+          "words": "1024",
+          "bits": "32",
+          "banks": "1"
+        }
+      ],
+      "memory_total": {
+        "name": "Total",
+        "module": "",
+        "bram_18k": "8",
+        "words": "4096",
+        "bits": "128",
+        "banks": "4"
+      },
+      "loops": [
+        {
+          "name": "FILL",
+          "latency_min": "4096",
+          "latency_max": "4096",
+          "iter_latency": "2",
+          "ii_achieved": "1",
+          "ii_target": "1",
+          "trip_count": "4096",
+          "pipelined": "yes"
+        },
+        {
+          "name": "OUTER_INNER",
+          "latency_min": "4098",
+          "latency_max": "4098",
+          "iter_latency": "5",
+          "ii_achieved": "2",
+          "ii_target": "1",
+          "trip_count": "2048",
+          "pipelined": "yes"
+        }
+      ]
+    },
+    "messages": [
+      "INFO: [XFORM 203-11] Balancing expressions in function 'probe' (probe_shared_read.cpp:267:3)...3 expression(s) balanced.",
+      "INFO: [XFORM 203-541] Flattening a loop nest 'OUTER' (probe_shared_read.cpp:281:3) in function 'probe'.",
+      "WARNING: [HLS 200-885] The II Violation in module 'probe_Pipeline_OUTER_INNER' (loop 'OUTER_INNER'): Unable to schedule 'load' operation 32 bit ('B_load_1', probe_shared_read.cpp:287) on array 'B' due to limited memory ports (II = 1). Please consider using a memory core with more ports or partitioning the array 'B'."
+    ]
+  },
+  "14": {
+    "description": "MIXED orders, pitch 65 (padded), cyclic factor=4",
+    "report_found": true,
+    "report": {
+      "clk_target_ns": 10.0,
+      "clk_estimated_ns": 7.281,
+      "fmax_estimated_mhz": 137.3,
+      "latency_min": 6219,
+      "latency_max": 6219,
+      "pipeline_type": "no",
+      "util": {
+        "bram_18k": 16,
+        "dsp": 0,
+        "ff": 490,
+        "lut": 1135,
+        "uram": 0
+      },
+      "bram36_equiv": 8,
+      "memories": [
+        {
+          "name": "B_U",
+          "module": "B_RAM_T2P_BRAM_1R1W",
+          "bram_18k": "4",
+          "words": "1040",
+          "bits": "32",
+          "banks": "1"
+        },
+        {
+          "name": "B_1_U",
+          "module": "B_RAM_T2P_BRAM_1R1W",
+          "bram_18k": "4",
+          "words": "1040",
+          "bits": "32",
+          "banks": "1"
+        },
+        {
+          "name": "B_2_U",
+          "module": "B_RAM_T2P_BRAM_1R1W",
+          "bram_18k": "4",
+          "words": "1040",
+          "bits": "32",
+          "banks": "1"
+        },
+        {
+          "name": "B_3_U",
+          "module": "B_RAM_T2P_BRAM_1R1W",
+          "bram_18k": "4",
+          "words": "1040",
+          "bits": "32",
+          "banks": "1"
+        }
+      ],
+      "memory_total": {
+        "name": "Total",
+        "module": "",
+        "bram_18k": "16",
+        "words": "4160",
+        "bits": "128",
+        "banks": "4"
+      },
+      "loops": [
+        {
+          "name": "FILL",
+          "latency_min": "4160",
+          "latency_max": "4160",
+          "iter_latency": "2",
+          "ii_achieved": "1",
+          "ii_target": "1",
+          "trip_count": "4160",
+          "pipelined": "yes"
+        },
+        {
+          "name": "OUTER_INNER",
+          "latency_min": "2051",
+          "latency_max": "2051",
+          "iter_latency": "5",
+          "ii_achieved": "1",
+          "ii_target": "1",
+          "trip_count": "2048",
+          "pipelined": "yes"
+        }
+      ]
+    },
+    "messages": [
+      "INFO: [XFORM 203-11] Balancing expressions in function 'probe' (probe_shared_read.cpp:267:3)...3 expression(s) balanced.",
+      "INFO: [XFORM 203-541] Flattening a loop nest 'OUTER' (probe_shared_read.cpp:281:3) in function 'probe'."
+    ]
+  },
+  "15": {
+    "description": "3 dataflow processes + STABLE pragma (escape hatch)",
+    "report_found": false,
+    "report": null,
+    "messages": [
+      "ERROR: [HLS 200-779] Non-shared array 'A' failed dataflow checking: it can only have a single reader and a single writer.",
+      "ERROR: [HLS 200-70] Pre-synthesis failed."
+    ]
+  }
+}

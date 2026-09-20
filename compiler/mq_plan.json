@@ -1,0 +1,210 @@
+{
+  "2": {
+    "makespan": 8937,
+    "legal": true,
+    "bram": 114,
+    "lut": 16574,
+    "pools": [
+      {
+        "pool_id": "pool_0",
+        "banks": 16,
+        "replicas": 1,
+        "routing": "rotate",
+        "bram": 16,
+        "depth": 8576,
+        "width": 32,
+        "nreq": 32,
+        "tensors": [
+          "Kp",
+          "V",
+          "SV",
+          "sK",
+          "Qp0",
+          "inv0",
+          "Qp1",
+          "inv1"
+        ]
+      },
+      {
+        "pool_id": "pool_1",
+        "banks": 16,
+        "replicas": 1,
+        "routing": "rotate",
+        "bram": 16,
+        "depth": 2048,
+        "width": 32,
+        "nreq": 16,
+        "tensors": [
+          "out"
+        ]
+      }
+    ],
+    "secs": 373.0
+  },
+  "4": {
+    "makespan": 8971,
+    "legal": false,
+    "bram": 358,
+    "lut": 53797,
+    "pools": [
+      {
+        "pool_id": "pool_0",
+        "banks": 16,
+        "replicas": 2,
+        "routing": "rotate",
+        "bram": 32,
+        "depth": 1024,
+        "width": 32,
+        "nreq": 64,
+        "tensors": [
+          "SV",
+          "sK"
+        ]
+      },
+      {
+        "pool_id": "pool_1",
+        "banks": 16,
+        "replicas": 1,
+        "routing": "rotate",
+        "bram": 16,
+        "depth": 2048,
+        "width": 32,
+        "nreq": 16,
+        "tensors": [
+          "Qp3"
+        ]
+      },
+      {
+        "pool_id": "pool_2",
+        "banks": 16,
+        "replicas": 1,
+        "routing": "rotate",
+        "bram": 16,
+        "depth": 2048,
+        "width": 32,
+        "nreq": 16,
+        "tensors": [
+          "Qp2"
+        ]
+      },
+      {
+        "pool_id": "pool_3",
+        "banks": 16,
+        "replicas": 1,
+        "routing": "rotate",
+        "bram": 16,
+        "depth": 2048,
+        "width": 32,
+        "nreq": 16,
+        "tensors": [
+          "Qp1"
+        ]
+      },
+      {
+        "pool_id": "pool_4",
+        "banks": 16,
+        "replicas": 1,
+        "routing": "rotate",
+        "bram": 16,
+        "depth": 2048,
+        "width": 32,
+        "nreq": 16,
+        "tensors": [
+          "out"
+        ]
+      },
+      {
+        "pool_id": "pool_5",
+        "banks": 16,
+        "replicas": 1,
+        "routing": "rotate",
+        "bram": 16,
+        "depth": 2048,
+        "width": 32,
+        "nreq": 16,
+        "tensors": [
+          "Qp0"
+        ]
+      },
+      {
+        "pool_id": "pool_6",
+        "banks": 16,
+        "replicas": 1,
+        "routing": "rotate",
+        "bram": 16,
+        "depth": 64,
+        "width": 32,
+        "nreq": 16,
+        "tensors": [
+          "inv3"
+        ]
+      },
+      {
+        "pool_id": "pool_7",
+        "banks": 16,
+        "replicas": 1,
+        "routing": "rotate",
+        "bram": 16,
+        "depth": 64,
+        "width": 32,
+        "nreq": 16,
+        "tensors": [
+          "inv2"
+        ]
+      },
+      {
+        "pool_id": "pool_8",
+        "banks": 16,
+        "replicas": 1,
+        "routing": "rotate",
+        "bram": 16,
+        "depth": 2048,
+        "width": 32,
+        "nreq": 16,
+        "tensors": [
+          "V"
+        ]
+      },
+      {
+        "pool_id": "pool_9",
+        "banks": 16,
+        "replicas": 1,
+        "routing": "rotate",
+        "bram": 16,
+        "depth": 64,
+        "width": 32,
+        "nreq": 16,
+        "tensors": [
+          "inv1"
+        ]
+      },
+      {
+        "pool_id": "pool_10",
+        "banks": 16,
+        "replicas": 1,
+        "routing": "rotate",
+        "bram": 16,
+        "depth": 64,
+        "width": 32,
+        "nreq": 16,
+        "tensors": [
+          "inv0"
+        ]
+      },
+      {
+        "pool_id": "pool_11",
+        "banks": 16,
+        "replicas": 1,
+        "routing": "rotate",
+        "bram": 16,
+        "depth": 2112,
+        "width": 32,
+        "nreq": 32,
+        "tensors": [
+          "Kp"
+        ]
+      }
+    ],
+    "secs": 402.6
+  }
+}

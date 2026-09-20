@@ -1,0 +1,116 @@
+{
+  "design": "multiquery",
+  "target": "xc7a100t",
+  "pools": [
+    {
+      "module": "bf_h_multiquery_pool_0",
+      "pool_id": "pool_0",
+      "word_width": 32,
+      "physical_depth": 8576,
+      "banks": 16,
+      "replicas": 1,
+      "bank_function": "cyclic_mod",
+      "replication_policy": null,
+      "routing": "rotate",
+      "runs": 2,
+      "strides": [
+        1,
+        1
+      ],
+      "deal_static": false,
+      "pipeline_req": 0,
+      "read_latency": 1,
+      "predicted_bram36": 16,
+      "nreq": 32,
+      "tensors": [
+        "Kp",
+        "V",
+        "SV",
+        "sK",
+        "Qp0",
+        "inv0",
+        "Qp1",
+        "inv1"
+      ]
+    },
+    {
+      "module": "bf_h_multiquery_pool_0_pl",
+      "pool_id": "pool_0",
+      "word_width": 32,
+      "physical_depth": 8576,
+      "banks": 16,
+      "replicas": 1,
+      "bank_function": "cyclic_mod",
+      "replication_policy": null,
+      "routing": "rotate",
+      "runs": 2,
+      "strides": [
+        1,
+        1
+      ],
+      "deal_static": false,
+      "pipeline_req": 1,
+      "read_latency": 2,
+      "predicted_bram36": 16,
+      "nreq": 32,
+      "tensors": [
+        "Kp",
+        "V",
+        "SV",
+        "sK",
+        "Qp0",
+        "inv0",
+        "Qp1",
+        "inv1"
+      ]
+    },
+    {
+      "module": "bf_h_multiquery_pool_1",
+      "pool_id": "pool_1",
+      "word_width": 32,
+      "physical_depth": 2048,
+      "banks": 16,
+      "replicas": 1,
+      "bank_function": "cyclic_mod",
+      "replication_policy": null,
+      "routing": "rotate",
+      "runs": 1,
+      "strides": [
+        1,
+        1
+      ],
+      "deal_static": false,
+      "pipeline_req": 0,
+      "read_latency": 1,
+      "predicted_bram36": 16,
+      "nreq": 16,
+      "tensors": [
+        "out"
+      ]
+    },
+    {
+      "module": "bf_h_multiquery_pool_1_pl",
+      "pool_id": "pool_1",
+      "word_width": 32,
+      "physical_depth": 2048,
+      "banks": 16,
+      "replicas": 1,
+      "bank_function": "cyclic_mod",
+      "replication_policy": null,
+      "routing": "rotate",
+      "runs": 1,
+      "strides": [
+        1,
+        1
+      ],
+      "deal_static": false,
+      "pipeline_req": 1,
+      "read_latency": 2,
+      "predicted_bram36": 16,
+      "nreq": 16,
+      "tensors": [
+        "out"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "_provenance": [
+    "Compiler cost, regenerated with scripts/measure_compiler_cost.py.",
+    "",
+    "STRUCTURAL columns -- ops, tensors, model variables/constraints, CP-SAT",
+    "call count -- are properties of the model the compiler builds and are",
+    "machine-independent. They reproduce the paper's Table III EXACTLY on all",
+    "six designs, and the CP-SAT call total is 79 in both.",
+    "",
+    "TIMING columns are not machine-independent and are not expected to match.",
+    "This run is about 1.2x slower overall than the run reported in the paper,",
+    "on different hardware, pinned to one core with taskset. Quote the ratio,",
+    "not the absolute seconds: CP-SAT accounts for 0.08% of wall time here and",
+    "under 0.3% in the paper's run, so the finding that the memory-plan search",
+    "dominates holds in both.",
+    "",
+    "'iterations' is alternations of the schedule/memory loop to a fixed point."
+  ],
+  "machine": {
+    "platform": "Linux-7.2.4-arch1-2-x86_64-with-glibc2.44",
+    "python": "3.14.7",
+    "pinned_to_one_core": true
+  },
+  "totals": {
+    "cpsat_calls": 79,
+    "cpsat_seconds": 1.28,
+    "wall_seconds": 1508.8,
+    "cpsat_fraction_of_wall_percent": 0.085
+  },
+  "designs": [
+    {
+      "design": "dense",
+      "ops": 6,
+      "tensors": 9,
+      "model_vars": 353,
+      "model_cons": 522,
+      "cpsat_calls": 16,
+      "cpsat_seconds": 0.15,
+      "iterations": 1,
+      "converged": true,
+      "wall_seconds": 101.4,
+      "makespan": 18089
+    },
+    {
+      "design": "linear",
+      "ops": 6,
+      "tensors": 9,
+      "model_vars": 1073,
+      "model_cons": 1601,
+      "cpsat_calls": 14,
+      "cpsat_seconds": 0.22,
+      "iterations": 1,
+      "converged": true,
+      "wall_seconds": 391.1,
+      "makespan": 70941
+    },
+    {
+      "design": "linear8",
+      "ops": 6,
+      "tensors": 9,
+      "model_vars": 861,
+      "model_cons": 1285,
+      "cpsat_calls": 10,
+      "cpsat_seconds": 0.27,
+      "iterations": 1,
+      "converged": true,
+      "wall_seconds": 401.9,
+      "makespan": 141843
+    },
+    {
+      "design": "multiquery",
+      "ops": 11,
+      "tensors": 15,
+      "model_vars": 518,
+      "model_cons": 776,
+      "cpsat_calls": 23,
+      "cpsat_seconds": 0.4,
+      "iterations": 1,
+      "converged": true,
+      "wall_seconds": 450.9,
+      "makespan": 8937
+    },
+    {
+      "design": "nystrom",
+      "ops": 7,
+      "tensors": 12,
+      "model_vars": 390,
+      "model_cons": 572,
+      "cpsat_calls": 11,
+      "cpsat_seconds": 0.21,
+      "iterations": 2,
+      "converged": true,
+      "wall_seconds": 133.7,
+      "makespan": 6898
+    },
+    {
+      "design": "synth4br",
+      "ops": 7,
+      "tensors": 8,
+      "model_vars": 138,
+      "model_cons": 204,
+      "cpsat_calls": 5,
+      "cpsat_seconds": 0.03,
+      "iterations": 1,
+      "converged": true,
+      "wall_seconds": 29.8,
+      "makespan": 148
+    }
+  ]
+}

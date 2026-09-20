@@ -1,0 +1,123 @@
+/// Timing load/store operation honoring the memory ports number limitation.
+void ScaleHLSEstimator::estimateLoadStoreTiming(Operation *op, int64_t begin) {
+  auto access = MemRefAccess(op);
+  auto memref = access.memref;
+  auto memrefType = memref.getType().cast<MemRefType>();
+
+  // No port limitation for single-element memories as they are implemented with
+  // registers.
+  if (memrefType.getNumElements() == 1) {
+    setTiming(op, begin, begin + 1, 1, 1);
+    return;
+  }
+
+  SmallVector<int64_t, 8> factors;
+  auto partitionNum = getPartitionFactors(memrefType, &factors);
+  auto partitionIndices = getIntArrayAttrValue(op, "partition_indices");
+
+  // Try to avoid memory port violation until a legal schedule is found. Since
+  // an infinite length schedule cannot be generated, this while loop can be
+  // proofed to have an end.
+  int64_t resMinII = 1;
+  for (;; ++begin) {
+    auto &memPortInfos = memPortInfosMap[begin][memref];
+
+    // If the memory has not been occupied by the current schedule level, it
+    // should be initialized according to its storage type. Note that each
+    // partition should have one PortInfo structure, where the default case is
+    // BRAM_S2P.
+    if (memPortInfos.empty())
+      for (unsigned p = 0; p < partitionNum; ++p) {
+        MemPortInfo info;
+
+        if (isRam1P(memrefType))
+          info.rdwrPort = 1;
+        else if (isRam2P(memrefType))
+          info.rdwrPort = 1, info.rdPort = 1;
+        else if (isRamT2P(memrefType))
+          info.rdwrPort = 2;
+        else if (isRamS2P(memrefType))
+          info.rdPort = 1, info.wrPort = 1;
+        else if (isDram(memrefType))
+          info.rdPort = UINT_MAX, info.wrPort = UINT_MAX;
+        else
+          info.rdwrPort = 2;
+
+        memPortInfos.push_back(info);
+      }
+
+    // Indicate whether the memory access operation is successfully scheduled in
+    // the current schedule level.
+    bool successFlag = true;
+
+    // Walk through all partitions to check whether the current partition is
+    // occupied and whether available memory ports are enough to schedule the
+    // current memory access operation.
+    for (int64_t idx = 0; idx < partitionNum; ++idx) {
+      bool isOccupied = true;
+      int64_t accumFactor = 1;
+
+      for (int64_t dim = 0; dim < memrefType.getRank(); ++dim) {
+        // If the index is -1, all ports in the current partition will be
+        // occupied and a multiplexer will be generated in HLS.
+        if (partitionIndices[dim] != -1 &&
+            idx / accumFactor % factors[dim] != partitionIndices[dim]) {
+          isOccupied = false;
+          break;
+        }
+        accumFactor *= factors[dim];
+      }
+
+      if (isOccupied) {
+        auto &info = memPortInfos[idx];
+        if (isa<AffineReadOpInterface>(op)) {
+          bool hasIdenticalAccess = false;
+          // The rationale is as long as the current read operation has
+          // identical memory access information with any scheduled read
+          // operation, the schedule will success.
+          for (auto rdAccess : info.rdAccesses) {
+            if (access == rdAccess &&
+                op->getBlock() == rdAccess.opInst->getBlock())
+              hasIdenticalAccess = true;
+          }
+
+          if (hasIdenticalAccess)
+            continue;
+
+          if (info.rdPort > 0) {
+            info.rdPort--;
+            info.rdAccesses.push_back(access);
+          } else if (info.rdwrPort > 0) {
+            info.rdwrPort--;
+            info.rdAccesses.push_back(access);
+          } else {
+            successFlag = false;
+            break;
+          }
+        } else if (isa<AffineWriteOpInterface>(op)) {
+          if (info.wrPort > 0)
+            info.wrPort--;
+          else if (info.rdwrPort > 0)
+            info.rdwrPort--;
+          else {
+            successFlag = false;
+            break;
+          }
+        }
+      }
+    }
+
+    if (successFlag)
+      break;
+    ++resMinII;
+  }
+
+  if (isa<AffineReadOpInterface>(op))
+    setTiming(op, begin, begin + 2, 2, 1);
+  else
+    setTiming(op, begin, begin + 1, 1, 1);
+}
+
+//===----------------------------------------------------------------------===//
+// AffineForOp Related Methods
+//===----------------------------------------------------------------------===//

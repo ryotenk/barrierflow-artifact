@@ -1,0 +1,347 @@
+{
+  "target": "xc7a100t",
+  "clock_ns": 10.0,
+  "memories": [
+    {
+      "pool_id": "pool_0",
+      "memory_class": "bram_tdp",
+      "peak_read": 32,
+      "peak_write": 16,
+      "peak_requests": 32,
+      "word_width": 32,
+      "physical_depth": 28800,
+      "banks": 16,
+      "replicas": 1,
+      "replication_policy": null,
+      "bank_function": "cyclic_mod",
+      "routing": "rotate",
+      "runs": 2,
+      "deal_static": false,
+      "strides": [
+        1,
+        1
+      ],
+      "local_address_function": "physical_addr // banks",
+      "bram_tiles": 32,
+      "lut_overhead": 4529,
+      "tensors": [
+        {
+          "name": "Kp",
+          "shape": [
+            128,
+            64
+          ],
+          "word_width": 32,
+          "size_words": 8320,
+          "base_address": 0
+        },
+        {
+          "name": "V",
+          "shape": [
+            128,
+            64
+          ],
+          "word_width": 32,
+          "size_words": 8192,
+          "base_address": 8320
+        },
+        {
+          "name": "Qp",
+          "shape": [
+            128,
+            64
+          ],
+          "word_width": 32,
+          "size_words": 8192,
+          "base_address": 16512
+        },
+        {
+          "name": "SV",
+          "shape": [
+            64,
+            64
+          ],
+          "word_width": 32,
+          "size_words": 4096,
+          "base_address": 24704
+        },
+        {
+          "name": "sK",
+          "shape": [
+            64
+          ],
+          "word_width": 32,
+          "size_words": 64,
+          "base_address": 24704
+        },
+        {
+          "name": "num",
+          "shape": [
+            128,
+            64
+          ],
+          "word_width": 32,
+          "size_words": 8192,
+          "base_address": 0
+        },
+        {
+          "name": "out",
+          "shape": [
+            128,
+            64
+          ],
+          "word_width": 32,
+          "size_words": 8192,
+          "base_address": 8192
+        }
+      ]
+    },
+    {
+      "pool_id": "pool_1",
+      "memory_class": "bram_tdp",
+      "peak_read": 1,
+      "peak_write": 2,
+      "peak_requests": 2,
+      "word_width": 32,
+      "physical_depth": 128,
+      "banks": 1,
+      "replicas": 1,
+      "replication_policy": null,
+      "bank_function": "cyclic_mod",
+      "routing": "rotate",
+      "runs": 1,
+      "deal_static": false,
+      "strides": [
+        1,
+        1
+      ],
+      "local_address_function": "physical_addr // banks",
+      "bram_tiles": 1,
+      "lut_overhead": 150,
+      "tensors": [
+        {
+          "name": "inv",
+          "shape": [
+            128,
+            1
+          ],
+          "word_width": 32,
+          "size_words": 128,
+          "base_address": 0
+        }
+      ]
+    }
+  ],
+  "ops": [
+    {
+      "name": "ksum",
+      "kind": "reduce_sum",
+      "config_index": 4,
+      "lanes": 16,
+      "start_cycle": 0,
+      "finish_cycle": 537,
+      "latency": 537,
+      "engine": null,
+      "resources": {
+        "dsp": 0,
+        "lut": 512,
+        "ff": 512,
+        "local_bram": 0,
+        "local_lutram_luts": 0
+      },
+      "metadata": {
+        "axis": 0,
+        "N": 128,
+        "D": 64
+      }
+    },
+    {
+      "name": "kv",
+      "kind": "gemm",
+      "config_index": 4,
+      "lanes": 16,
+      "start_cycle": 0,
+      "finish_cycle": 35078,
+      "latency": 35078,
+      "engine": null,
+      "resources": {
+        "dsp": 16,
+        "lut": 1024,
+        "ff": 1024,
+        "local_bram": 16,
+        "local_lutram_luts": 512
+      },
+      "metadata": {
+        "M": 64,
+        "N": 64,
+        "K": 128,
+        "transpose_a": true,
+        "transpose_b": false,
+        "tile_m": 32,
+        "tile_n": 32,
+        "tile_k": 32,
+        "local_storage": "banked_tdp_A_B_plus_lutram_accumulator"
+      }
+    },
+    {
+      "name": "den",
+      "kind": "gemm",
+      "config_index": 0,
+      "lanes": 2,
+      "start_cycle": 537,
+      "finish_cycle": 8924,
+      "latency": 8387,
+      "engine": null,
+      "resources": {
+        "dsp": 2,
+        "lut": 128,
+        "ff": 128,
+        "local_bram": 2,
+        "local_lutram_luts": 16
+      },
+      "metadata": {
+        "M": 128,
+        "N": 1,
+        "K": 64,
+        "transpose_a": false,
+        "transpose_b": false,
+        "tile_m": 32,
+        "tile_n": 1,
+        "tile_k": 32,
+        "local_storage": "banked_tdp_A_B_plus_lutram_accumulator"
+      }
+    },
+    {
+      "name": "inv",
+      "kind": "ewise",
+      "config_index": 0,
+      "lanes": 2,
+      "start_cycle": 8858,
+      "finish_cycle": 8925,
+      "latency": 67,
+      "engine": null,
+      "resources": {
+        "dsp": 0,
+        "lut": 64,
+        "ff": 64,
+        "local_bram": 0,
+        "local_lutram_luts": 0
+      },
+      "metadata": {
+        "subtype": "reciprocal"
+      }
+    },
+    {
+      "name": "num",
+      "kind": "gemm",
+      "config_index": 4,
+      "lanes": 16,
+      "start_cycle": 35078,
+      "finish_cycle": 70412,
+      "latency": 35334,
+      "engine": null,
+      "resources": {
+        "dsp": 16,
+        "lut": 1024,
+        "ff": 1024,
+        "local_bram": 16,
+        "local_lutram_luts": 512
+      },
+      "metadata": {
+        "M": 128,
+        "N": 64,
+        "K": 64,
+        "transpose_a": false,
+        "transpose_b": false,
+        "tile_m": 32,
+        "tile_n": 32,
+        "tile_k": 32,
+        "local_storage": "banked_tdp_A_B_plus_lutram_accumulator"
+      }
+    },
+    {
+      "name": "out",
+      "kind": "ewise",
+      "config_index": 4,
+      "lanes": 16,
+      "start_cycle": 70412,
+      "finish_cycle": 70941,
+      "latency": 529,
+      "engine": null,
+      "resources": {
+        "dsp": 16,
+        "lut": 527,
+        "ff": 544,
+        "local_bram": 0,
+        "local_lutram_luts": 0
+      },
+      "metadata": {
+        "subtype": "mul",
+        "broadcast": true,
+        "outer_dim": 128,
+        "inner_dim": 64,
+        "broadcast_inputs": [
+          "inv"
+        ]
+      }
+    }
+  ],
+  "dependencies": [
+    {
+      "producer": "kv",
+      "consumer": "num",
+      "delay": 0,
+      "streamed": false,
+      "stream_offset": null
+    },
+    {
+      "producer": "ksum",
+      "consumer": "den",
+      "delay": 0,
+      "streamed": false,
+      "stream_offset": null
+    },
+    {
+      "producer": "num",
+      "consumer": "out",
+      "delay": 0,
+      "streamed": false,
+      "stream_offset": null
+    },
+    {
+      "producer": "den",
+      "consumer": "inv",
+      "delay": 0,
+      "streamed": true,
+      "stream_offset": 8321
+    },
+    {
+      "producer": "inv",
+      "consumer": "out",
+      "delay": 0,
+      "streamed": false,
+      "stream_offset": null
+    }
+  ],
+  "fifos": [
+    {
+      "tensor": "den",
+      "producer": "den",
+      "consumer": "inv",
+      "depth_words": 96,
+      "word_width": 32,
+      "start_offset": 8321
+    }
+  ],
+  "schedule_metadata": {
+    "makespan": 70941,
+    "solver_status": "OPTIMAL",
+    "external_bram": 33,
+    "total_bram": 67,
+    "total_dsp": 50,
+    "total_lut": 9046,
+    "total_ff": 3296,
+    "total_lutram_luts": 1088
+  },
+  "design": "linear"
+}

@@ -1,0 +1,307 @@
+{
+  "tree": "rtl",
+  "revision": "v10 -- ALL SIX DESIGNS placed, routed and meeting 100 MHz (113.5-130.6), with BRAM exact on every pool for the tenth consecutive round. Static per-source dealing removed the last crossbar from the designs: synth4br's input pool went from 4,736 LUT / 86.9 MHz as a crossbar to 1,098 LUT / 130.6 MHz dealt, a measured 4.3x. The interconnect model predicts eleven measured pools to 2.9% median, and its upper bound holds on all eleven.",
+  "target": "xc7a100tcsg324-1 (XC7A100T on Digilent Nexys A7-100T)",
+  "verified_before_shipping": {
+    "barrel_rotation": "exhaustive over all amounts, N in {2,4,8,16,32}, 0 mismatches",
+    "pool_topologies": "32/32 Verilator and 33/33 xsim across three routers plus static per-source dealing -- six configurations at 2 and 4 replicas, both replication policies, stride routing and the pipelined variant. Both benches assert that a deliberately over-subscribed bank returns exactly 2*REPLICAS valid reads, and that a static-dealt pool serves every request in one cycle with data following each slot to its replica.",
+    "stride_router": "constant-stride runs served at every base for strides 3, 5 and 65; two windows at different strides (3 and 5) served concurrently",
+    "stride_refusal": "with xor_fold the bank sequence is not a progression and the router reports pattern_violation rather than mis-serving -- the same condition the compiler checks before choosing stride routing",
+    "two_run_router": "two independent runs at different bases served correctly; a 1-run router given two runs reports pattern_violation",
+    "bank_mapping_equivalence": "SystemVerilog pi_t/h_t == models/memory_library.py, 0 mismatches",
+    "harness_lint": "188/188 emitted harness modules lint clean under Verilator",
+    "xsim": "round v2: 16 configurations, 16 passed / 0 failed (Vivado 2024.1)",
+    "python_core": "79 tests pass, including regressions for both bugs found while adding static dealing: the co-activity graph emptying once the source cap was raised, and window assignment being too rigid when both ports carry the same stride.",
+    "prefix_rank_equivalence": "the prefix-count rank reproduces the serial sweep exactly: 20/20 C++ bench, 22/22 xsim bench, across all three routers and every replication policy",
+    "logic_depth": "Yosys ltp on the isolated rank: serial 32/67/131/261 at NREQ 4/8/16/32 (linear), prefix 13/18/27/47 (sub-linear) -- 5.6x at NREQ=32",
+    "preflight": "Cross-checks generated synthesis inputs before a run. Has caught three classes of failure that appear only on the Vivado machine: a plan asking for more slots than its router has (twice, in different rounds), declare-before-use that Verilator accepts even under -Wall, and prose inside a braced Tcl list becoming configuration entries. Each guard verified by reintroducing its own bug.",
+    "pipelined_pool": "PIPELINE_REQ registers the decoded request at the bank inputs for +1 read latency; return-path state is delayed to match. 26/26 C++ bench (4 pipelined configs) and 27/27 xsim bench (3)"
+  },
+  "round_v2_result": "BRAM exact on all 13 pools; RUNS axis confirmed free (1.000/1.001/1.000); crossbar reproducibility 16-41% vs rotate 2-4%. See RTL_FINDINGS.md.",
+  "round_v3_prediction": "a stride point must cost exactly what the rotate point at the same geometry costs, because a fixed permutation is wiring. 8 bf_cal_stride* points pair one-for-one with bf_cal_rotate* points.",
+  "not_covered": [
+    "compute engines",
+    "microcode dispatcher",
+    "cycle-accurate simulation of a full design",
+    "dealing reads to replicas by source rather than by bank-hit order, which is what a >2-source pool such as synth4br's would need to route structurally",
+    "whether the bank-input register closes 100 MHz -- both variants are emitted, the A/B has not been run"
+  ],
+  "round_v4_result": "BRAM exact for the fifth round (33/33). Timing FAILED: -71.233 ns WNS, 12.3 MHz, 54/142 calibration points met 100 MHz. Cause was an O(NREQ) serial rank in bf_pool.sv, not the routers -- timing was flat in banks and collapsed with nreq. Fixed; re-measurement pending.",
+  "round_v5_result": "BRAM exact for the sixth round (33/33). Timing: post-synth WNS -71.233 -> -1.380 ns, post-route -3.171 ns = 75.9 MHz. Logic levels 95 -> 10; the path is now 86.6% routing and 13.4% logic. LUT 8,605 -> 9,107 (+5.8%), the popcount tree's cost.",
+  "round_v6_result": "The A/B: pipelined pool_0 reached -1.250 ns / 88.9 MHz against the plain variant's -3.171 ns / 75.9 MHz -- 1.92 ns for 602 flops, still 1.25 ns short. Both at 10 logic levels, which is what exposed the real cause: PIPELINE_REQ registers downstream of the whole decode, and seven of those ten levels were a 32-wide popcount per slot in bf_pool gating the valid bit. linear's pool_0 has one replica and nothing to deal. Removed; Verilator confirms slot_hot/slot_rank leave the netlist and slot_over_d[0] is constant, so the request address no longer reaches the valid bit. BRAM exact for the seventh round (33/33).",
+  "known_stale": "None outstanding. Model refitted in v9 against the current RTL.",
+  "round_v7_result": "pool_0: WNS -3.171 -> +1.239 ns, 75.9 -> 114.1 MHz, logic levels 10 -> 5, LUT 9,107 -> 3,636 (-60.1%), FF 373 -> 343. BRAM exact for the seventh round (33/33). The pipelined variant reached only 107.7 MHz -- it helped in v6 and hurts now, because the forward path is 89% pure route and a pipeline stage helps a deep path, not a wide one. The critical path is now BRAM access -> return rotation -> the harness's rdata_xor tree, three of whose five logic levels are measurement scaffolding, so 114.1 MHz is a floor rather than the pool's ceiling.",
+  "round_v8_result": "166 calibration points. BRAM exact for the eighth round and across three designs at once (linear 33/33, nystrom 24/24, multiquery 32/32). Rotate vs crossbar on 66 matched geometries: 0.35x the LUTs overall, 0.17x at banks>=8 and nreq>=16, median Fmax 163.6 vs 129.8, 84% vs 60% meeting 100 MHz. At b16 r4 n32 the crossbar needs 146,586 LUTs and does not fit the device; the rotation needs 18,394. Stride measured 1.1-1.8% above rotate on five matched geometries, confirming that a constant permutation is wiring. Width is now measured (16/32/64) rather than extrapolated, and comes out near w^0.6.",
+  "round_v9_result": "nystrom pool_1: 4,736 LUT / 85.7 MHz as a b4 r2 crossbar -> 1,752 LUT / 116.0 MHz as a b16 r1 rotation. pool_0 3,508 LUT / 113.9 MHz. BRAM exact for the ninth round (32/32). Both pools' critical path is now BRAM -> return rotation -> the harness's rdata_xor tree, five logic levels: the router is not the critical path in any measured design. Every design that has been placed and routed -- linear, multiquery, nystrom -- meets 100 MHz.",
+  "static_dealing": "bf_pool DEAL_STATIC wires replica r to slots [r*2*BANKS, (r+1)*2*BANKS) at elaboration, so each replica sees whole lane vectors and routes by rotation, its memory is built 2*BANKS wide rather than NREQ wide, and no rank is computed. MEASURED in v10 on synth4br's input pool: 1,098 LUT at 130.6 MHz, against 4,736 at 86.9 for the same geometry as a crossbar in the v8 calibration sweep. Writes take the low block and broadcast; a cycle cannot mix writes with reads, reported through illegal_write. Costed as R x the r=1 model on structural grounds rather than fitted, which came in at +6.9%.",
+  "round_v10_result": "synth4br 1,493 LUT / 10 BRAM / 130.6 MHz; dense 3,572 / 16 / 113.5; linear8 2,389 / 40 / 120.8; linear 3,677 / 33 / 114.1; multiquery 5,363 / 32 / 113.5; nystrom 5,260 / 32 / 113.9. Every BRAM prediction exact. xsim 33/33 including all six static-dealing configurations. Every design's critical path is BRAM -> return rotation -> the harness's rdata_xor tree, four or five logic levels: the router is not the critical path in any design.",
+  "model_accuracy": "Interconnect LUT model against eleven measured design pools, none in any fit set: 2.9% median central error, worst -11.1% excluding a 1-bank pool whose 66-LUT absolute error reads as +161%. The per-router safety margins (1.28 rotate, 1.40 crossbar) make the prediction an upper bound on 11 of 11 pools, which is what the legality gate needs.",
+  "documentation": "Documentation lives in docs/: EXPERIMENTS.md is the complete experimental record (system, code layout, every measurement, and the limits of the evidence); PRIMER.md is the same material from the ground up with every term defined as it appears; SOLVER_INTERNALS.md is how the compiler works inside; HLS_BASELINE.md is the baseline method.",
+  "files": [
+    {
+      "path": ".pytest_cache/.gitignore",
+      "sha256": "3ed731b65d06150c138e2dadb0be0697550888a6b47eb8c45ecc9adba8b8e9bd",
+      "bytes": 37
+    },
+    {
+      "path": ".pytest_cache/CACHEDIR.TAG",
+      "sha256": "37dc88ef9a0abeddbe81053a6dd8fdfb13afb613045ea1eb4a5c815a74a3bde4",
+      "bytes": 191
+    },
+    {
+      "path": ".pytest_cache/README.md",
+      "sha256": "73fd6fccdd802c419a6b2d983d6c3173b7da97558ac4b589edec2dfe443db9ad",
+      "bytes": 302
+    },
+    {
+      "path": ".pytest_cache/v/cache/nodeids",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "bytes": 2
+    },
+    {
+      "path": "results/README.md",
+      "sha256": "f15ea00b26c4cf877330124d2a361a39966d17decfacd0c2f888db6378764a64",
+      "bytes": 866
+    },
+    {
+      "path": "results/v0_topology_check/topology_check_linear.json",
+      "sha256": "16f46e6838fe8e9da73bc326e53d833388df5758c4e9a8a551b3cdbef27628c0",
+      "bytes": 1164
+    },
+    {
+      "path": "results/v1_calibration/reports.tar.gz",
+      "sha256": "45ba65ef04fd06266659eb588bbf3fbd69a1977b09d824bf7433840ac9b5a609",
+      "bytes": 77259
+    },
+    {
+      "path": "results/v1_calibration/topology_check_calibration.json",
+      "sha256": "e214af05b1f55bffebc36aeadd093ac8b4747e791ec45aca83adf46f7d82a435",
+      "bytes": 44293
+    },
+    {
+      "path": "results/v1_calibration/topology_check_linear.json",
+      "sha256": "9cca5172583eba276b0c7ee74c565aa39d35b4746271b3ab8ba49325999db2cd",
+      "bytes": 4140
+    },
+    {
+      "path": "results/v2_calibration/reports.tar.gz",
+      "sha256": "5e49cac06b1c00d9f6626fb8d3e46845378ea675a27a572daf585623adef2f35",
+      "bytes": 114849
+    },
+    {
+      "path": "results/v2_calibration/sim_summary.txt",
+      "sha256": "a6d03b95574a3c2ad6e832bf804dfbd93714a955d0e880e26f5afe97a873c1d3",
+      "bytes": 533
+    },
+    {
+      "path": "results/v2_calibration/topology_check_calibration.json",
+      "sha256": "6fe1ea076d4d65eee8196d2b8a062254f1bb30a9cd2d26e7082b93689100b224",
+      "bytes": 65856
+    },
+    {
+      "path": "results/v2_calibration/topology_check_linear8.json",
+      "sha256": "dcab16b417a25d53f08e35d36500b95dc076c7f60651e73b926e07ec5974c3a8",
+      "bytes": 593
+    },
+    {
+      "path": "rtl/bf_bank_probe.sv",
+      "sha256": "381c10399103be9929f76c08bc48bdf2d7e7720bc53a0769bfd6fccadc73af07",
+      "bytes": 681
+    },
+    {
+      "path": "rtl/bf_banked_mem.sv",
+      "sha256": "e79a553b3534582121f8f0d20999fa24923a96089b6a4622c35afe2a3681f983",
+      "bytes": 20235
+    },
+    {
+      "path": "rtl/bf_barrel_rotate.sv",
+      "sha256": "c70e46dab9a1b46404c96fafb18348a3386a7a81fb8735e378e127b34c9213a3",
+      "bytes": 2288
+    },
+    {
+      "path": "rtl/bf_pkg.sv",
+      "sha256": "3c06b2dd583d9191532dfdeedece2ad59766141edc04b83a8c28913b10e79642",
+      "bytes": 4458
+    },
+    {
+      "path": "rtl/bf_pool.sv",
+      "sha256": "d7006a57b365db06d4260055531719ae83b1d5426a2acd0ad5c2ea4ba2c6db8b",
+      "bytes": 16422
+    },
+    {
+      "path": "rtl/bf_tdp_bram.sv",
+      "sha256": "efe950bbb8a64b9b9f5d87607399f8395a107191b7f0d76fca30507b521a61db",
+      "bytes": 2197
+    },
+    {
+      "path": "syn/bf_harness_calibration.sv",
+      "sha256": "a904d39049f40b440dd265a6470a2d848d588246eb857f4941138e20abe50777",
+      "bytes": 454034
+    },
+    {
+      "path": "syn/bf_harness_dense.sv",
+      "sha256": "676e911fe556ddf3978129ccbf87191cd3034e1e790b6d991392101b060d857f",
+      "bytes": 5678
+    },
+    {
+      "path": "syn/bf_harness_linear.sv",
+      "sha256": "b85d86b230b59707527584d599acc74cb6c5ab9a452ed366e0940bfc80f1cbf8",
+      "bytes": 11051
+    },
+    {
+      "path": "syn/bf_harness_linear8.sv",
+      "sha256": "50de85be0b310defbdef3ea29ec7b5032440ae0a9d3d1eb1956a947f6b7f177c",
+      "bytes": 11052
+    },
+    {
+      "path": "syn/bf_harness_multiquery.sv",
+      "sha256": "960f1a7f8b5c37fb0f7d1c375981ab586e0f6b1be7222b80c63d36cd836a0a09",
+      "bytes": 11117
+    },
+    {
+      "path": "syn/bf_harness_nystrom.sv",
+      "sha256": "d43233076f56fc26477e35487fec2c933e5ab0cd2ee1fe14989fb8b2f6f33392",
+      "bytes": 11116
+    },
+    {
+      "path": "syn/bf_harness_synth4br.sv",
+      "sha256": "ee4d9ba7b48876b0775b1756b1570668eca9df8c454ad3f6bf043670b783f006",
+      "bytes": 11007
+    },
+    {
+      "path": "syn/bf_nexys_a7_top.sv",
+      "sha256": "69c8397056a33cce2707d7917539740d3f83c1c60380af14a211159a8fae8021",
+      "bytes": 6402
+    },
+    {
+      "path": "syn/bf_ooc_clock.xdc",
+      "sha256": "b2be770a7d1063a64ad0bfb829e404558d96ae91639cbc8d6d1c58d879dbc13c",
+      "bytes": 238
+    },
+    {
+      "path": "syn/nexys_a7_100t.xdc",
+      "sha256": "3ef86930bab0bce467902b080b98be0fd7a12a998d99ed2187004232977f2b5c",
+      "bytes": 2330
+    },
+    {
+      "path": "syn/parse_utilization.py",
+      "sha256": "118883cd3fcc864885dbebaa1508c14e16b4e4905f18e10822ba501f131f6355",
+      "bytes": 9172
+    },
+    {
+      "path": "syn/predictions_calibration.json",
+      "sha256": "613e4f5c7416e6238ec1033f81e3b05d24d61bac089b51d1dfc14c8db124aece",
+      "bytes": 62215
+    },
+    {
+      "path": "syn/predictions_dense.json",
+      "sha256": "324134c31a8e8f24275198e820724f70e63e4ba411d4a05ea30eaea90d745362",
+      "bytes": 1251
+    },
+    {
+      "path": "syn/predictions_linear.json",
+      "sha256": "e8a1ac53ce610bb2f12138d7c194bbded330aea4504a87dd3776d96a377ce169",
+      "bytes": 2245
+    },
+    {
+      "path": "syn/predictions_linear8.json",
+      "sha256": "433b7206413accf5a9f8dccf9425fb514f4b3d19f688f4f1b30afeb5afb5fe26",
+      "bytes": 2250
+    },
+    {
+      "path": "syn/predictions_multiquery.json",
+      "sha256": "df2e79d4c507c4437a1ebfa3244a25f34ab6fe9e35a500ebffd6fe5fdf6a6357",
+      "bytes": 2307
+    },
+    {
+      "path": "syn/predictions_nystrom.json",
+      "sha256": "ed1bae11590da328b752a9aea0ab86b6873fab74a521881baa9bcfd6ab3dbb77",
+      "bytes": 2366
+    },
+    {
+      "path": "syn/predictions_synth4br.json",
+      "sha256": "a0d02083bca4927251a509f5f61aff13d0271611524f7f389c38a67fa12bac35",
+      "bytes": 2099
+    },
+    {
+      "path": "syn/preflight.py",
+      "sha256": "8ed48a5babc1763b5b92b61cda03731135a0b4ef65dee988cf59f835700bf736",
+      "bytes": 10462
+    },
+    {
+      "path": "syn/run_sim.tcl",
+      "sha256": "6b72bf4d5dedb337c3a366645df343484e52e34db0590d6768c007d03e388b03",
+      "bytes": 4406
+    },
+    {
+      "path": "syn/run_topology_check_calibration.tcl",
+      "sha256": "4e065e4ff73a503d7f79c1f4847a905fe765c49f73203bf7fe6e02f4e3a1eb34",
+      "bytes": 7131
+    },
+    {
+      "path": "syn/run_topology_check_dense.tcl",
+      "sha256": "179f87904964e4660535c3e979820d0f605e2adffc1bf2ebdf4a1969ca657512",
+      "bytes": 2785
+    },
+    {
+      "path": "syn/run_topology_check_linear.tcl",
+      "sha256": "c57a3fce79dfc17b6d0f9bb5bb37a918887ac80212b456c89eecb7a0738a8672",
+      "bytes": 2829
+    },
+    {
+      "path": "syn/run_topology_check_linear8.tcl",
+      "sha256": "71acfec9486298e555e9ea7b2e7becf204aa8e7b001a7fbc4c17ed42726195b7",
+      "bytes": 2834
+    },
+    {
+      "path": "syn/run_topology_check_multiquery.tcl",
+      "sha256": "c62b345c86aac85ced9b4720cf1cbc2a2a915b08d5bea30abaf1a81d1c53a8da",
+      "bytes": 2849
+    },
+    {
+      "path": "syn/run_topology_check_nystrom.tcl",
+      "sha256": "78b738bfc67e19ca539b70f567af846917a3cdec7bd2daae1a5bb68903f34cd8",
+      "bytes": 2834
+    },
+    {
+      "path": "syn/run_topology_check_synth4br.tcl",
+      "sha256": "2b0c4cb9670faa9fca7133f747593495de2916f49cf551e1213857b9cf805fc7",
+      "bytes": 2839
+    },
+    {
+      "path": "syn/topology_check_calibration.json",
+      "sha256": "24e3ef6d034b2c9419c5ba3ce848b3fdd905855219e51793ec241cf17390e2d6",
+      "bytes": 520
+    },
+    {
+      "path": "syn/topology_check_linear.json",
+      "sha256": "635d8ba039c6de7adf57729d9f8f036b40bf8678813f22fda441ccbfd6ac8aa2",
+      "bytes": 1194
+    },
+    {
+      "path": "tb/run_verilator.sh",
+      "sha256": "0a5ff07b8f748a08929b4ad52076dd98af6dbae5a079ec5e6480fb2cbd6b1a49",
+      "bytes": 4797
+    },
+    {
+      "path": "tb/tb_bf_bank_probe.cpp",
+      "sha256": "533b6d976592170bdf92c828af743fefdaeaf0075f2126aeeaf77b146713520d",
+      "bytes": 933
+    },
+    {
+      "path": "tb/tb_bf_barrel_rotate.cpp",
+      "sha256": "78d6f73adfb3a585087ca32fff01188720e677a178ffa362b313b814f8739e78",
+      "bytes": 1032
+    },
+    {
+      "path": "tb/tb_bf_pool.cpp",
+      "sha256": "d74de8489684f55cb11c62b6d6795cc9c7c1b380464a51db1d948648d5ff5ce2",
+      "bytes": 16861
+    },
+    {
+      "path": "tb/tb_bf_pool_sv.sv",
+      "sha256": "6b8d29731bcfe6e26c9531c9e0a8d71e11a8e46f86e5dac030aa80e6d27f986b",
+      "bytes": 11529
+    }
+  ]
+}

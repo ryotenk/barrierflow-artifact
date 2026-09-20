@@ -1,0 +1,37 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2024.1 (win64) Build 5076996 Wed May 22 18:37:14 MDT 2024
+| Date         : Thu Sep  3 13:01:28 2026
+| Host         : anonymized running 64-bit major release  (build 9200)
+| Command      : report_utilization -hierarchical -file C:/BF_RTL_v8/barrierflow_rtl/syn/reports/bf_cal_crossbar_b4_r1_n16.hier.rpt
+| Design       : bf_cal_crossbar_b4_r1_n16
+| Device       : xc7a100tcsg324-1
+| Speed File   : -1
+| Design State : Synthesized
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++-------------------------------+----------------+------------+------------+---------+------+-----+--------+--------+------------+
+|            Instance           |     Module     | Total LUTs | Logic LUTs | LUTRAMs | SRLs | FFs | RAMB36 | RAMB18 | DSP Blocks |
++-------------------------------+----------------+------------+------------+---------+------+-----+--------+--------+------------+
+| bf_cal_crossbar_b4_r1_n16     |          (top) |       2280 |       2280 |       0 |    0 | 191 |      4 |      0 |          0 |
+|   (bf_cal_crossbar_b4_r1_n16) |          (top) |        299 |        299 |       0 |    0 | 148 |      0 |      0 |          0 |
+|   u_pool                      |        bf_pool |       1981 |       1981 |       0 |    0 |  43 |      4 |      0 |          0 |
+|     (u_pool)                  |        bf_pool |         16 |         16 |       0 |    0 |   0 |      0 |      0 |          0 |
+|     g_replica[0].u_mem        |  bf_banked_mem |       1965 |       1965 |       0 |    0 |  43 |      4 |      0 |          0 |
+|       (g_replica[0].u_mem)    |  bf_banked_mem |       1965 |       1965 |       0 |    0 |  43 |      0 |      0 |          0 |
+|       g_bank[0].u_bank        | bf_tdp_bram__1 |          0 |          0 |       0 |    0 |   0 |      1 |      0 |          0 |
+|       g_bank[1].u_bank        | bf_tdp_bram__2 |          0 |          0 |       0 |    0 |   0 |      1 |      0 |          0 |
+|       g_bank[2].u_bank        | bf_tdp_bram__3 |          0 |          0 |       0 |    0 |   0 |      1 |      0 |          0 |
+|       g_bank[3].u_bank        |    bf_tdp_bram |          0 |          0 |       0 |    0 |   0 |      1 |      0 |          0 |
++-------------------------------+----------------+------------+------------+---------+------+-----+--------+--------+------------+
+
+

@@ -1,0 +1,34 @@
+  struct MinimizeLocalBuffersNoPartition : public OpRewritePattern<memref::AllocOp> {
+    using OpRewritePattern<memref::AllocOp>::OpRewritePattern;
+    LogicalResult matchAndRewrite(
+      memref::AllocOp allocOp,
+      PatternRewriter &rewriter
+    ) const override {
+      AffineForOp forOp;
+      for(auto user : allocOp.getResult().getUsers()){
+        if(auto op = user->getParentOfType<AffineForOp>()){
+          forOp = op;
+          break;
+        }
+      }
+      if(!forOp){
+        return failure();
+      }
+      AffineLoopBand band;
+      getLoopBandFromInnermost(forOp, band);
+      if(band.size() != 6){
+        return failure();
+      }
+      if(!isPerfectlyNested(band)){
+        return failure();
+      }
+      AffineLoopBand outerLoops;
+      for(unsigned i = 0; i < band.size()/2; i++){
+        outerLoops.push_back(band[i]);
+      }
+      AffineLoopBand innerLoops;
+      for(unsigned i = band.size()/2; i < band.size(); i++){
+        innerLoops.push_back(band[i]);
+      }
+      // SmallVector<std::pair<unsigned, bool>> isLoopUsed;
+      SmallVector<AffineStoreOp> storeOps;

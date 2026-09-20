@@ -1,0 +1,319 @@
+{
+  "target": "xc7a100t",
+  "clock_ns": 10.0,
+  "memories": [
+    {
+      "pool_id": "pool_0",
+      "memory_class": "bram_tdp",
+      "peak_read": 32,
+      "peak_write": 16,
+      "peak_requests": 32,
+      "word_width": 32,
+      "physical_depth": 10496,
+      "banks": 16,
+      "replicas": 1,
+      "replication_policy": null,
+      "bank_function": "cyclic_mod",
+      "routing": "rotate",
+      "runs": 2,
+      "deal_static": false,
+      "strides": [
+        1,
+        1
+      ],
+      "local_address_function": "physical_addr // banks",
+      "bram_tiles": 16,
+      "lut_overhead": 4529,
+      "tensors": [
+        {
+          "name": "Q",
+          "shape": [
+            64,
+            32
+          ],
+          "word_width": 32,
+          "size_words": 2112,
+          "base_address": 4160
+        },
+        {
+          "name": "K",
+          "shape": [
+            64,
+            32
+          ],
+          "word_width": 32,
+          "size_words": 2112,
+          "base_address": 6272
+        },
+        {
+          "name": "V",
+          "shape": [
+            64,
+            32
+          ],
+          "word_width": 32,
+          "size_words": 2112,
+          "base_address": 8384
+        },
+        {
+          "name": "scores",
+          "shape": [
+            64,
+            64
+          ],
+          "word_width": 32,
+          "size_words": 4160,
+          "base_address": 0
+        },
+        {
+          "name": "probs",
+          "shape": [
+            64,
+            64
+          ],
+          "word_width": 32,
+          "size_words": 4160,
+          "base_address": 4160
+        },
+        {
+          "name": "inv",
+          "shape": [
+            64
+          ],
+          "word_width": 32,
+          "size_words": 64,
+          "base_address": 2048
+        },
+        {
+          "name": "out",
+          "shape": [
+            64,
+            32
+          ],
+          "word_width": 32,
+          "size_words": 2048,
+          "base_address": 0
+        }
+      ]
+    }
+  ],
+  "ops": [
+    {
+      "name": "qk",
+      "kind": "gemm",
+      "config_index": 4,
+      "lanes": 16,
+      "start_cycle": 0,
+      "finish_cycle": 8966,
+      "latency": 8966,
+      "engine": null,
+      "resources": {
+        "dsp": 16,
+        "lut": 1024,
+        "ff": 1024,
+        "local_bram": 16,
+        "local_lutram_luts": 512
+      },
+      "metadata": {
+        "M": 64,
+        "N": 64,
+        "K": 32,
+        "transpose_a": false,
+        "transpose_b": true,
+        "tile_m": 32,
+        "tile_n": 32,
+        "tile_k": 32,
+        "local_storage": "banked_tdp_A_B_plus_lutram_accumulator"
+      }
+    },
+    {
+      "name": "ex",
+      "kind": "ewise",
+      "config_index": 4,
+      "lanes": 16,
+      "start_cycle": 8966,
+      "finish_cycle": 9239,
+      "latency": 273,
+      "engine": null,
+      "resources": {
+        "dsp": 0,
+        "lut": 512,
+        "ff": 512,
+        "local_bram": 0,
+        "local_lutram_luts": 0
+      },
+      "metadata": {
+        "subtype": "exp"
+      }
+    },
+    {
+      "name": "pv",
+      "kind": "gemm",
+      "config_index": 0,
+      "lanes": 16,
+      "start_cycle": 9239,
+      "finish_cycle": 18077,
+      "latency": 8838,
+      "engine": null,
+      "resources": {
+        "dsp": 16,
+        "lut": 1024,
+        "ff": 1024,
+        "local_bram": 16,
+        "local_lutram_luts": 512
+      },
+      "metadata": {
+        "M": 64,
+        "N": 32,
+        "K": 64,
+        "transpose_a": false,
+        "transpose_b": false,
+        "tile_m": 32,
+        "tile_n": 32,
+        "tile_k": 32,
+        "local_storage": "banked_tdp_A_B_plus_lutram_accumulator"
+      }
+    },
+    {
+      "name": "rs",
+      "kind": "reduce_sum",
+      "config_index": 0,
+      "lanes": 16,
+      "start_cycle": 9239,
+      "finish_cycle": 9520,
+      "latency": 281,
+      "engine": null,
+      "resources": {
+        "dsp": 0,
+        "lut": 512,
+        "ff": 512,
+        "local_bram": 0,
+        "local_lutram_luts": 0
+      },
+      "metadata": {
+        "axis": 1,
+        "N": 64,
+        "D": 64
+      }
+    },
+    {
+      "name": "inv",
+      "kind": "ewise",
+      "config_index": 0,
+      "lanes": 16,
+      "start_cycle": 9512,
+      "finish_cycle": 9533,
+      "latency": 21,
+      "engine": null,
+      "resources": {
+        "dsp": 0,
+        "lut": 512,
+        "ff": 512,
+        "local_bram": 0,
+        "local_lutram_luts": 0
+      },
+      "metadata": {
+        "subtype": "reciprocal"
+      }
+    },
+    {
+      "name": "out",
+      "kind": "ewise",
+      "config_index": 0,
+      "lanes": 16,
+      "start_cycle": 17944,
+      "finish_cycle": 18089,
+      "latency": 145,
+      "engine": null,
+      "resources": {
+        "dsp": 16,
+        "lut": 527,
+        "ff": 544,
+        "local_bram": 0,
+        "local_lutram_luts": 0
+      },
+      "metadata": {
+        "subtype": "mul",
+        "broadcast": true,
+        "outer_dim": 64,
+        "inner_dim": 32,
+        "broadcast_inputs": [
+          "inv"
+        ]
+      }
+    }
+  ],
+  "dependencies": [
+    {
+      "producer": "qk",
+      "consumer": "ex",
+      "delay": 0,
+      "streamed": false,
+      "stream_offset": null
+    },
+    {
+      "producer": "ex",
+      "consumer": "rs",
+      "delay": 0,
+      "streamed": false,
+      "stream_offset": null
+    },
+    {
+      "producer": "ex",
+      "consumer": "pv",
+      "delay": 0,
+      "streamed": false,
+      "stream_offset": null
+    },
+    {
+      "producer": "rs",
+      "consumer": "inv",
+      "delay": 0,
+      "streamed": true,
+      "stream_offset": 273
+    },
+    {
+      "producer": "pv",
+      "consumer": "out",
+      "delay": 0,
+      "streamed": true,
+      "stream_offset": 8705
+    },
+    {
+      "producer": "inv",
+      "consumer": "out",
+      "delay": 0,
+      "streamed": false,
+      "stream_offset": null
+    }
+  ],
+  "fifos": [
+    {
+      "tensor": "rowsum",
+      "producer": "rs",
+      "consumer": "inv",
+      "depth_words": 16,
+      "word_width": 32,
+      "start_offset": 273
+    },
+    {
+      "tensor": "num",
+      "producer": "pv",
+      "consumer": "out",
+      "depth_words": 1024,
+      "word_width": 32,
+      "start_offset": 8705
+    }
+  ],
+  "schedule_metadata": {
+    "makespan": 18089,
+    "solver_status": "OPTIMAL",
+    "external_bram": 16,
+    "total_bram": 49,
+    "total_dsp": 48,
+    "total_lut": 9672,
+    "total_ff": 4128,
+    "total_lutram_luts": 1032
+  },
+  "design": "dense"
+}

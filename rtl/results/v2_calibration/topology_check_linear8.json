@@ -1,0 +1,27 @@
+{
+  "design": "linear8",
+  "target": "xc7a100t",
+  "pools": [
+    {
+      "pool_id": "pool_0",
+      "inferred_bram36": 64.0,
+      "ramb36": 64.0,
+      "ramb18": 0.0,
+      "lut": 44709,
+      "ff": 585,
+      "lutram": 0,
+      "banks": 16,
+      "replicas": 2,
+      "nreq": 17,
+      "routing": "crossbar",
+      "word_width": 32,
+      "physical_depth": 28800,
+      "bank_function": "xor_fold",
+      "replication_policy": "broadcast_on_write",
+      "predicted_bram36": 64.0,
+      "delta": 0.0
+    }
+  ],
+  "total_predicted": 64.0,
+  "total_inferred": 64.0
+}

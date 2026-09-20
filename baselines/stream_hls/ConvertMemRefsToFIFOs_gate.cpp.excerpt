@@ -1,0 +1,13 @@
+        }
+        if(auto storeOp = dyn_cast<AffineStoreOp>(user)){
+          // storeOp.getAffineMap().dump();
+          storeOps.push_back(storeOp);
+        }
+      }
+      // return failure();
+      // if there is only one load and one store
+      if(loadOps.size() == 1 && storeOps.size() == 1){
+        auto loadOp = loadOps[0];
+        auto storeOp = storeOps[0];
+        auto loadOpParentFor = loadOp->getParentOfType<AffineForOp>();
+        auto storeOpParentFor = storeOp->getParentOfType<AffineForOp>();

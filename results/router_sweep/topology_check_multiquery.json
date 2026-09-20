@@ -1,0 +1,64 @@
+{
+  "design": "multiquery",
+  "target": "xc7a100t",
+  "pools": [
+    {
+      "pool_id": "pool_0",
+      "inferred_bram36": 16.0,
+      "ramb36": 16.0,
+      "ramb18": 0.0,
+      "lut": 3572,
+      "ff": 326,
+      "lutram": 0,
+      "banks": 16,
+      "replicas": 1,
+      "nreq": 32,
+      "routing": "rotate",
+      "runs": 2,
+      "strides": [
+        1,
+        1
+      ],
+      "wns_ns": 1.193,
+      "fmax_mhz": 113.5,
+      "timing_stage": "routed",
+      "wns_synth_ns": 3.488,
+      "word_width": 32,
+      "physical_depth": 8576,
+      "bank_function": "cyclic_mod",
+      "replication_policy": null,
+      "predicted_bram36": 16.0,
+      "delta": 0.0
+    },
+    {
+      "pool_id": "pool_1",
+      "inferred_bram36": 16.0,
+      "ramb36": 16.0,
+      "ramb18": 0.0,
+      "lut": 1791,
+      "ff": 231,
+      "lutram": 0,
+      "banks": 16,
+      "replicas": 1,
+      "nreq": 16,
+      "routing": "rotate",
+      "runs": 1,
+      "strides": [
+        1,
+        1
+      ],
+      "wns_ns": 1.59,
+      "fmax_mhz": 118.9,
+      "timing_stage": "routed",
+      "wns_synth_ns": 3.697,
+      "word_width": 32,
+      "physical_depth": 2048,
+      "bank_function": "cyclic_mod",
+      "replication_policy": null,
+      "predicted_bram36": 16.0,
+      "delta": 0.0
+    }
+  ],
+  "total_predicted": 32.0,
+  "total_inferred": 32.0
+}

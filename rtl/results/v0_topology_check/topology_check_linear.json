@@ -1,0 +1,53 @@
+{
+  "design": "linear",
+  "target": "xc7a100t",
+  "pools": [
+    {
+      "pool_id": "pool_0",
+      "predicted_bram36": 32.0,
+      "inferred_bram36": 32.0,
+      "delta": 0.0,
+      "ramb36": 32.0,
+      "ramb18": 0.0,
+      "lut": 23040,
+      "ff": 406,
+      "lutram": 0,
+      "banks": 16,
+      "replicas": 1,
+      "bank_function": "cyclic_mod",
+      "replication_policy": null
+    },
+    {
+      "pool_id": "pool_1",
+      "predicted_bram36": 64.0,
+      "inferred_bram36": 64.0,
+      "delta": 0.0,
+      "ramb36": 64.0,
+      "ramb18": 0.0,
+      "lut": 67698,
+      "ff": 724,
+      "lutram": 0,
+      "banks": 16,
+      "replicas": 4,
+      "bank_function": "xor_fold",
+      "replication_policy": "read_only"
+    },
+    {
+      "pool_id": "pool_2",
+      "predicted_bram36": 1.0,
+      "inferred_bram36": 1.0,
+      "delta": 0.0,
+      "ramb36": 1.0,
+      "ramb18": 0.0,
+      "lut": 140,
+      "ff": 82,
+      "lutram": 0,
+      "banks": 1,
+      "replicas": 1,
+      "bank_function": "cyclic_mod",
+      "replication_policy": null
+    }
+  ],
+  "total_predicted": 97.0,
+  "total_inferred": 97.0
+}

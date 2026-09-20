@@ -1,0 +1,43 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2024.1 (win64) Build 5076996 Wed May 22 18:37:14 MDT 2024
+| Date         : Thu Sep  3 19:26:21 2026
+| Host         : anonymized running 64-bit major release  (build 9200)
+| Command      : report_utilization -hierarchical -file C:/BF_RTL_v8/barrierflow_rtl/syn/reports/bf_cal_rotate_b8_r1_n2.hier.rpt
+| Design       : bf_cal_rotate_b8_r1_n2
+| Device       : xc7a100tcsg324-1
+| Speed File   : -1
+| Design State : Synthesized
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++-----------------------------------+-------------------------------------+------------+------------+---------+------+-----+--------+--------+------------+
+|              Instance             |                Module               | Total LUTs | Logic LUTs | LUTRAMs | SRLs | FFs | RAMB36 | RAMB18 | DSP Blocks |
++-----------------------------------+-------------------------------------+------------+------------+---------+------+-----+--------+--------+------------+
+| bf_cal_rotate_b8_r1_n2            |                               (top) |        513 |        513 |       0 |    0 |  95 |      8 |      0 |          0 |
+|   (bf_cal_rotate_b8_r1_n2)        |                               (top) |         34 |         34 |       0 |    0 |  89 |      0 |      0 |          0 |
+|   u_pool                          |                             bf_pool |        479 |        479 |       0 |    0 |   6 |      8 |      0 |          0 |
+|     (u_pool)                      |                             bf_pool |          2 |          2 |       0 |    0 |   0 |      0 |      0 |          0 |
+|     g_replica[0].u_mem            |                       bf_banked_mem |        477 |        477 |       0 |    0 |   6 |      8 |      0 |          0 |
+|       (g_replica[0].u_mem)        |                       bf_banked_mem |          5 |          5 |       0 |    0 |   6 |      0 |      0 |          0 |
+|       g_bank[0].u_bank            |                      bf_tdp_bram__1 |          0 |          0 |       0 |    0 |   0 |      1 |      0 |          0 |
+|       g_bank[1].u_bank            |                      bf_tdp_bram__2 |          0 |          0 |       0 |    0 |   0 |      1 |      0 |          0 |
+|       g_bank[2].u_bank            |                      bf_tdp_bram__3 |          0 |          0 |       0 |    0 |   0 |      1 |      0 |          0 |
+|       g_bank[3].u_bank            |                      bf_tdp_bram__4 |          0 |          0 |       0 |    0 |   0 |      1 |      0 |          0 |
+|       g_bank[4].u_bank            |                      bf_tdp_bram__5 |          0 |          0 |       0 |    0 |   0 |      1 |      0 |          0 |
+|       g_bank[5].u_bank            |                      bf_tdp_bram__6 |          0 |          0 |       0 |    0 |   0 |      1 |      0 |          0 |
+|       g_bank[6].u_bank            |                      bf_tdp_bram__7 |          0 |          0 |       0 |    0 |   0 |      1 |      0 |          0 |
+|       g_bank[7].u_bank            |                         bf_tdp_bram |          0 |          0 |       0 |    0 |   0 |      1 |      0 |          0 |
+|       g_rotate_net.g_fwd[0].u_fwd |                 bf_barrel_rotate__1 |        344 |        344 |       0 |    0 |   0 |      0 |      0 |          0 |
+|       g_rotate_net.g_fwd[0].u_ret | bf_barrel_rotate__parameterized0__1 |        128 |        128 |       0 |    0 |   0 |      0 |      0 |          0 |
++-----------------------------------+-------------------------------------+------------+------------+---------+------+-----+--------+--------+------------+
+
+

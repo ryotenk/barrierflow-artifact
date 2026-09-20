@@ -1,0 +1,67 @@
+bool DFG::createCombinedOptimizationPerformanceModel(std::string fileName, uint DSPs, uint tilingLimit, uint timeLimitMinutes){
+  if(failed(populateNodeInfo(true))){
+    return false;
+  }
+  createRootNode();
+  // createSinkNode();
+  std::error_code stdErr;
+  llvm::raw_fd_ostream graphFile(fileName + "_parallel.dot", stdErr);
+  printAsDot(graphFile);
+  std::stringstream perfModel;
+  auto seconds = timeLimitMinutes * 60;
+  perfModel << "# solver type\n";
+  perfModel << "option solver gurobi;\n";
+  // perfModel << "option gurobi_options 'lim:time=" << seconds << "';\n";
+  auto kernelName = fileName.substr(fileName.find_last_of("/")+1);
+  perfModel << "option gurobi_options 'opttol=1e-8 lim:time=" << seconds << " tech:logfile=" << kernelName << "_combined.log';\n";
+
+
+  declarePermutationVariables(perfModel, *this);
+  declareTilingVariables(perfModel, *this, tilingLimit);
+  tilingFactorConstraints(perfModel, *this);
+  DSPsConstraints(perfModel, *this, DSPs);
+  unsigned nodeIdx = 0;
+  SmallVector<unsigned, 2> outNodes;
+  for(auto id : topologicalSort()){
+    perfModel << "# node: " << id << " info\n";
+    if(inEdges[id].size() == 0){ // root node
+      addVariable(perfModel, "st" + std::to_string(id), "integer", 0, 0);
+      addVariable(perfModel, "fw" + std::to_string(id), "integer", 0, 0);
+      addVariable(perfModel, "lw" + std::to_string(id), "integer", 0, 0);
+    } else {
+      startTimeEquation(perfModel, *this, id);
+      lastWriteTimeEquation(perfModel, *this, id);
+      firstWriteTimeEquation(perfModel, *this, id);
+    }
+    if(outEdges[id].size() == 0){
+      outNodes.push_back(id);
+    }
+    nodeIdx++;
+    if(nodeIdx == nodes.size()){
+      perfModel << "# objective function\n";
+      perfModel << "var latency, integer;\n";
+      perfModel << "subject to clatency:\n\tlatency == max(";
+      for(auto idPair : llvm::enumerate(outNodes)){
+        auto id = idPair.value();
+        auto idx = idPair.index();
+        perfModel << "lw" << id;
+        if(idx != outNodes.size()-1){
+          perfModel << ", ";
+        }
+      }
+      perfModel << ");\n";
+      perfModel << "minimize obj: latency;\n";
+      perfModel << "solve obj;\n";
+    }
+    // if(nodeIdx == nodes.size()){
+    //   perfModel << "# objective function\n";
+    //   perfModel << "var latency, integer;\n";
+    //   perfModel << "subject to clatency:\n\tlatency == lw" << id << ";\n";
+    //   perfModel << "minimize obj: latency;\n";
+    //   perfModel << "solve obj;\n";
+    // }
+  }
+  displayPermutationVariables(perfModel, *this);
+  displayTilingVariables(perfModel, *this);
+  displayDSPs(perfModel, *this);
+  perfModel << "display latency;\n";

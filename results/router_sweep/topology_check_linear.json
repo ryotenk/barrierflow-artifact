@@ -1,0 +1,60 @@
+{
+  "design": "linear",
+  "target": "xc7a100t",
+  "pools": [
+    {
+      "pool_id": "pool_0",
+      "inferred_bram36": 32.0,
+      "ramb36": 32.0,
+      "ramb18": 0.0,
+      "lut": 8562,
+      "ff": 373,
+      "lutram": 0,
+      "banks": 16,
+      "replicas": 1,
+      "nreq": 32,
+      "routing": "rotate",
+      "runs": 2,
+      "strides": [
+        1,
+        1
+      ],
+      "wns_ns": null,
+      "fmax_mhz": null,
+      "word_width": 32,
+      "physical_depth": 28864,
+      "bank_function": "cyclic_mod",
+      "replication_policy": null,
+      "predicted_bram36": 32.0,
+      "delta": 0.0
+    },
+    {
+      "pool_id": "pool_1",
+      "inferred_bram36": 1.0,
+      "ramb36": 1.0,
+      "ramb18": 0.0,
+      "lut": 41,
+      "ff": 81,
+      "lutram": 0,
+      "banks": 1,
+      "replicas": 1,
+      "nreq": 2,
+      "routing": "rotate",
+      "runs": 1,
+      "strides": [
+        1,
+        1
+      ],
+      "wns_ns": null,
+      "fmax_mhz": null,
+      "word_width": 32,
+      "physical_depth": 128,
+      "bank_function": "cyclic_mod",
+      "replication_policy": null,
+      "predicted_bram36": 1.0,
+      "delta": 0.0
+    }
+  ],
+  "total_predicted": 33.0,
+  "total_inferred": 33.0
+}

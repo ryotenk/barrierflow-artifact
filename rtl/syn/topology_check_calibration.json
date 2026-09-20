@@ -1,0 +1,25 @@
+{
+  "design": "calibration",
+  "target": "xc7a100tcsg324-1",
+  "pools": [
+    {
+      "pool_id": "cal_crossbar_b1_r1_n2",
+      "inferred_bram36": 4.0,
+      "ramb36": 4.0,
+      "ramb18": 0.0,
+      "lut": 1234,
+      "ff": 256,
+      "lutram": 0,
+      "banks": 1,
+      "replicas": 1,
+      "nreq": 2,
+      "routing": "crossbar",
+      "word_width": 32,
+      "physical_depth": 4096,
+      "bank_function": "cyclic_mod",
+      "replication_policy": null
+    }
+  ],
+  "total_predicted": 0.0,
+  "total_inferred": 0.0
+}
